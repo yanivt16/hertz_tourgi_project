@@ -23,16 +23,34 @@ same session it happens. That includes:
 
 Routine work with nothing new to report (refactors, reruns that match) does not need an entry.
 
-How to update:
+### The document is append-only
 
-1. Read the current Google Doc first and fit the new material into its existing structure:
-   update the Summary, the relevant section, "Where this leaves FUSE", "Next steps" and
-   "Questions for you" as needed. Edit numbers in place rather than appending contradictions.
+The mentor opens the doc, scrolls to the bottom and reads what is new. So:
+
+- **Never delete or rewrite what is already in the doc.** That includes the Summary, earlier
+  sections, numbers that turned out wrong, and earlier "Next steps" or "Questions" lists.
+- **Every edit is a new dated entry added at the end of the doc.** Its heading starts
+  with the date, e.g. `## 22 November 2026: FUSE vs Dawid–Skene at a shared cut-off`. If you
+  add several things on the same day, put them under one entry for that day.
+- **Each entry stands on its own.** Say what is new, give the numbers and the results files,
+  and say what it changes in the overall picture. If the next steps or the questions for the
+  mentor change, list them inside the entry rather than editing the old lists.
+- **Refer back with internal links.** When an entry builds on, revises or contradicts
+  something earlier, link to that earlier section. In the Google Doc, use a link to the
+  heading; in the mirror, use a Markdown anchor such as
+  `[First experiment: DICES](#first-experiment-dices)`.
+- **A correction is a new entry too.** Link to the old text, state the old number and the
+  corrected one, and explain why it changed. Leave the old text as it is.
+
+### How to update
+
+1. Read the current Google Doc first, especially the last few entries, so the new entry
+   follows on from them and links to whatever it refers to.
 2. Match the doc's style: plain, precise prose; every number traceable to a results file in
    the repo; confidence intervals where we have them; say plainly when a result is negative
    or not significant.
-3. Write the change to the Google Doc (Google Docs connector), then refresh the repo mirror
+3. Append the entry to the Google Doc (Google Docs connector). Then refresh the repo mirror
    with [scripts/gdoc_to_md.py](scripts/gdoc_to_md.py), update the "Last synced" date in the
    mirror's header, and commit the mirror together with the code/results it describes.
-4. If you cannot reach the Google Doc in a session, update the repo mirror and say clearly
-   in your reply that the Google Doc still needs the same change.
+4. If you cannot reach the Google Doc in a session, append the same dated entry to the end
+   of the repo mirror, and say clearly in your reply that the Google Doc still needs it.
