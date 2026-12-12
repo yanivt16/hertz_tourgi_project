@@ -6,7 +6,8 @@ file, then run:
 
     python scripts/gdoc_to_md.py read_doc.json > body.md
 
-and put body.md under the header comment of the mirror file.
+and put body.md under the header comment of the mirror file. Every tab is written,
+in the doc's order, each starting with a `<!-- tab: ... -->` comment.
 """
 import json
 import sys
@@ -98,7 +99,17 @@ def convert(doc):
     return "\n".join(lines).rstrip() + "\n"
 
 
+def all_tabs(tabs):
+    for t in tabs:
+        yield t
+        yield from all_tabs(t.get("childTabs", []))
+
+
 if __name__ == "__main__":
     d = json.load(open(sys.argv[1]))["content"]
-    tab = d["tabs"][0]["documentTab"]
-    sys.stdout.write(convert(tab))
+    parts = []
+    for t in all_tabs(d["tabs"]):
+        p = t["tabProperties"]
+        parts.append(f"<!-- tab: {p.get('title', '')} ({p.get('tabId', '')}) -->\n\n"
+                     + convert(t["documentTab"]))
+    sys.stdout.write("\n---\n\n".join(parts))
