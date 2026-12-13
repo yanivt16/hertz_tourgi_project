@@ -1,0 +1,24 @@
+
+All panels: 23 panels
+  method           mean gap  median  worst   std  best or tied  gap > 2  gap > 5
+  FUSE order-free      0.68    0.20    4.9  1.22            10        2        0
+  Dawid-Skene          1.62    0.00    7.5  2.43            12        6        3
+  Mean z-score         3.16    1.10   16.4  4.39             5       10        4
+
+Mixed panels only (humans + LLMs): 16 panels
+  method           mean gap  median  worst   std  best or tied  gap > 2  gap > 5
+  FUSE order-free      0.92    0.25    4.9  1.39             6        2        0
+  Dawid-Skene          2.12    0.05    7.5  2.73             8        6        3
+  Mean z-score         3.96    2.30   16.4  4.79             3        9        3
+
+worst gap per dataset:
+  DICES     FUSE order-free 0.0 | Dawid-Skene 6.1 | Mean z-score 2.4
+  RTE       FUSE order-free 4.9 | Dawid-Skene 7.5 | Mean z-score 0.0
+  SummEval  FUSE order-free 0.1 | Dawid-Skene 0.7 | Mean z-score 0.0
+  LLMJudge  FUSE order-free 0.0 | Dawid-Skene 1.9 | Mean z-score 0.2
+  Tornberg  FUSE order-free 1.5 | Dawid-Skene 1.4 | Mean z-score 16.4
+
+panel where each method is furthest from the best:
+  FUSE order-free: RTE 3 humans + 4 tiny (4.9)
+  Dawid-Skene: RTE 5 humans + 4 tiny (7.5)
+  Mean z-score: Tornberg 3 humans + tiny (20 draws) (16.4)

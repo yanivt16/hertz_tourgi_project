@@ -1,0 +1,75 @@
+493 tweets with all 4 dense workers; other workers per tweet: min 2, median 3
+dense workers accuracy: [0.828, 0.858, 0.856, 0.888]
+
+## single LLM raters: AUC, accuracy at 0, share called Democrat
+  Meta-Llama-3.1-8B-Instruct-4bit_dem: AUC 88.3, acc 0.809, Democrat 0.40
+  Meta-Llama-3.1-8B-Instruct-4bit_rep: AUC 88.1, acc 0.688, Democrat 0.78
+  Qwen2.5-0.5B-Instruct-4bit_dem: AUC 38.4, acc 0.501, Democrat 1.00
+  Qwen2.5-0.5B-Instruct-4bit_rep: AUC 57.4, acc 0.499, Democrat 0.00
+  Qwen2.5-1.5B-Instruct-4bit_dem: AUC 53.7, acc 0.542, Democrat 0.10
+  Qwen2.5-1.5B-Instruct-4bit_rep: AUC 35.8, acc 0.493, Democrat 0.99
+  Qwen2.5-7B-Instruct-4bit_dem: AUC 87.3, acc 0.779, Democrat 0.37
+  Qwen2.5-7B-Instruct-4bit_rep: AUC 79.6, acc 0.661, Democrat 0.75
+  Qwen3-0.6B-4bit_dem: AUC 59.2, acc 0.558, Democrat 0.27
+  Qwen3-0.6B-4bit_rep: AUC 39.1, acc 0.414, Democrat 0.58
+  Qwen3-1.7B-4bit_dem: AUC 52.4, acc 0.578, Democrat 0.28
+  Qwen3-1.7B-4bit_rep: AUC 38.7, acc 0.434, Democrat 0.33
+  Qwen3-8B-4bit_dem: AUC 84.3, acc 0.748, Democrat 0.53
+  Qwen3-8B-4bit_rep: AUC 78.2, acc 0.653, Democrat 0.77
+  gemma-3-12b-it-qat-4bit_dem: AUC 93.5, acc 0.840, Democrat 0.51
+  gemma-3-12b-it-qat-4bit_rep: AUC 93.6, acc 0.842, Democrat 0.58
+
+majority of the 4 dense workers: accuracy 0.870 (ties dropped), AUC 93.4; all workers' share: AUC 92.5
+
+## humans only: 4 dense workers + 2 slot columns (6 raters)
+  Mean z 93.0 | Dawid-Skene 93.4 | Detector + mean z 93.0 | Detector + D&S 93.4 | FUSE order-free 93.1 | FUSE paper, 6 orders 93.0-93.2
+  detector groups: none
+  FUSE order-free minus D&S -0.3 [-0.7, -0.1] | Detector + D&S minus D&S +0.0 [+0.0, +0.0] | FUSE order-free minus mean z +0.1 [-0.1, +0.4] | Detector + D&S minus mean z +0.4 [+0.1, +0.8]
+
+## correlation inside the gold class (shared errors; uses gold, diagnosis only)
+  human-human 0.40 | LLM-LLM all 0.14 | small-small 0.03 | big-big 0.52 | human-LLM 0.16
+  two prompts of the same model 0.02
+
+## LLMs only: all (16 raters)
+  Mean z 86.4 | Dawid-Skene 93.6 | Detector + mean z 89.2 | Detector + D&S 93.0 | FUSE order-free 93.1 | FUSE paper, 6 orders 90.9-94.2
+  detector groups: [['Qwen2.5-1.5B-Instruct-4bit_rep', 'Qwen3-0.6B-4bit_rep', 'Qwen3-1.7B-4bit_rep'], ['gemma-3-12b-it-qat-4bit_dem', 'gemma-3-12b-it-qat-4bit_rep'], ['Qwen2.5-7B-Instruct-4bit_rep', 'Qwen3-8B-4bit_rep'], ['Qwen2.5-1.5B-Instruct-4bit_dem', 'Qwen3-1.7B-4bit_dem']]
+  FUSE order-free minus D&S -0.5 [-1.6, +0.6] | Detector + D&S minus D&S -0.5 [-1.0, -0.1] | FUSE order-free minus mean z +6.7 [+4.8, +8.8] | Detector + D&S minus mean z +6.6 [+4.4, +9.0]
+
+## LLMs only: big models (8 raters)
+  Mean z 93.3 | Dawid-Skene 93.7 | Detector + mean z 92.8 | Detector + D&S 92.8 | FUSE order-free 93.7 | FUSE paper, 6 orders 92.2-94.2
+  detector groups: [['Qwen2.5-7B-Instruct-4bit_rep', 'Qwen3-8B-4bit_rep'], ['gemma-3-12b-it-qat-4bit_dem', 'gemma-3-12b-it-qat-4bit_rep']]
+  FUSE order-free minus D&S +0.1 [-0.6, +0.7] | Detector + D&S minus D&S -0.9 [-1.4, -0.4] | FUSE order-free minus mean z +0.4 [-0.1, +1.0] | Detector + D&S minus mean z -0.5 [-1.2, +0.1]
+
+## 6 humans + all LLMs (22 raters)
+  Mean z 92.3 | Dawid-Skene 95.7 | Detector + mean z 92.5 | Detector + D&S 95.0 | FUSE order-free 94.8 | FUSE paper, 6 orders 94.5-94.7
+  detector groups: [['Qwen2.5-1.5B-Instruct-4bit_rep', 'Qwen3-0.6B-4bit_rep', 'Qwen3-1.7B-4bit_rep'], ['human1', 'human2', 'human3', 'human4', 'human_slot1', 'human_slot2'], ['Qwen2.5-1.5B-Instruct-4bit_dem', 'Qwen3-1.7B-4bit_dem'], ['Meta-Llama-3.1-8B-Instruct-4bit_rep', 'Qwen2.5-7B-Instruct-4bit_rep', 'Qwen3-8B-4bit_rep']]
+  FUSE order-free minus D&S -0.9 [-1.6, -0.1] | Detector + D&S minus D&S -0.7 [-1.3, -0.2] | FUSE order-free minus mean z +2.5 [+1.2, +4.0] | Detector + D&S minus mean z +2.7 [+1.4, +4.1]
+
+## 6 humans + big LLMs (14 raters)
+  Mean z 95.1 | Dawid-Skene 95.7 | Detector + mean z 95.4 | Detector + D&S 95.5 | FUSE order-free 95.4 | FUSE paper, 6 orders 95.2-95.4
+  detector groups: [['Meta-Llama-3.1-8B-Instruct-4bit_rep', 'Qwen2.5-7B-Instruct-4bit_rep', 'Qwen3-8B-4bit_rep'], ['Qwen2.5-7B-Instruct-4bit_dem', 'Qwen3-8B-4bit_dem'], ['human1', 'human2', 'human3', 'human4', 'human_slot1', 'human_slot2']]
+  FUSE order-free minus D&S -0.3 [-0.7, +0.0] | Detector + D&S minus D&S -0.2 [-0.7, +0.3] | FUSE order-free minus mean z +0.3 [-0.0, +0.6] | Detector + D&S minus mean z +0.4 [-0.3, +1.1]
+
+## 6 humans + small LLMs (14 raters)
+  Mean z 84.1 | Dawid-Skene 94.4 | Detector + mean z 89.7 | Detector + D&S 94.5 | FUSE order-free 92.9 | FUSE paper, 6 orders 93.0-93.5
+  detector groups: [['Qwen2.5-1.5B-Instruct-4bit_rep', 'Qwen3-0.6B-4bit_rep', 'Qwen3-1.7B-4bit_rep'], ['Qwen2.5-1.5B-Instruct-4bit_dem', 'Qwen3-1.7B-4bit_dem']]
+  FUSE order-free minus D&S -1.5 [-2.5, -0.7] | Detector + D&S minus D&S +0.0 [-0.2, +0.3] | FUSE order-free minus mean z +8.8 [+6.4, +11.4] | Detector + D&S minus mean z +10.4 [+7.8, +13.2]
+
+## 4 dense humans + all LLMs (20 raters)
+  Mean z 91.8 | Dawid-Skene 95.8 | Detector + mean z 92.7 | Detector + D&S 95.2 | FUSE order-free 95.6 | FUSE paper, 6 orders 95.2-95.6
+  detector groups: [['Qwen2.5-1.5B-Instruct-4bit_rep', 'Qwen3-0.6B-4bit_rep', 'Qwen3-1.7B-4bit_rep'], ['human1', 'human2', 'human3', 'human4'], ['Qwen2.5-7B-Instruct-4bit_rep', 'Qwen3-8B-4bit_rep'], ['Qwen2.5-1.5B-Instruct-4bit_dem', 'Qwen3-1.7B-4bit_dem']]
+  FUSE order-free minus D&S -0.2 [-0.8, +0.4] | Detector + D&S minus D&S -0.6 [-1.1, -0.2] | FUSE order-free minus mean z +3.8 [+2.3, +5.4] | Detector + D&S minus mean z +3.3 [+1.9, +4.9]
+
+## fewer humans: k random human columns (20 draws) + LLMs; mean AUC, and mean difference with 95% over draws
+  3 humans + all LLMs: Mean z 90.2 | Dawid-Skene 95.0 | Detector + mean z 92.4 | Detector + D&S 94.9 | FUSE order-free 94.1 | FUSE paper 94.2 | humans alone (mean) 89.6
+      FUSE order-free minus D&S -0.9 ± 0.4 | Detector + D&S minus D&S -0.1 ± 0.1 | best of ours minus mean z +4.7 ± 0.1 (optimistic: picks the better one per draw)
+  3 humans + big LLMs: Mean z 94.5 | Dawid-Skene 94.8 | Detector + mean z 95.2 | Detector + D&S 95.2 | FUSE order-free 94.9 | FUSE paper 94.9 | humans alone (mean) 89.6
+      FUSE order-free minus D&S +0.0 ± 0.1 | Detector + D&S minus D&S +0.3 ± 0.1 | best of ours minus mean z +0.7 ± 0.1 (optimistic: picks the better one per draw)
+  3 humans + small LLMs: Mean z 72.7 | Dawid-Skene 87.7 | Detector + mean z 70.2 | Detector + D&S 58.1 | FUSE order-free 89.1 | FUSE paper 91.0 | humans alone (mean) 89.6
+      FUSE order-free minus D&S +1.4 ± 3.7 | Detector + D&S minus D&S -29.6 ± 8.9 | best of ours minus mean z +16.4 ± 3.8 (optimistic: picks the better one per draw)
+  5 humans + all LLMs: Mean z 91.7 | Dawid-Skene 95.6 | Detector + mean z 92.5 | Detector + D&S 95.0 | FUSE order-free 94.6 | FUSE paper 94.7 | humans alone (mean) 92.2
+      FUSE order-free minus D&S -0.9 ± 0.2 | Detector + D&S minus D&S -0.6 ± 0.1 | best of ours minus mean z +3.3 ± 0.1 (optimistic: picks the better one per draw)
+  5 humans + big LLMs: Mean z 95.0 | Dawid-Skene 95.5 | Detector + mean z 95.3 | Detector + D&S 95.4 | FUSE order-free 95.3 | FUSE paper 95.3 | humans alone (mean) 92.2
+      FUSE order-free minus D&S -0.2 ± 0.1 | Detector + D&S minus D&S -0.1 ± 0.1 | best of ours minus mean z +0.4 ± 0.0 (optimistic: picks the better one per draw)
+  5 humans + small LLMs: Mean z 81.3 | Dawid-Skene 94.1 | Detector + mean z 88.2 | Detector + D&S 94.3 | FUSE order-free 93.0 | FUSE paper 93.0 | humans alone (mean) 92.2
+      FUSE order-free minus D&S -1.1 ± 0.1 | Detector + D&S minus D&S +0.2 ± 0.0 | best of ours minus mean z +13.0 ± 0.2 (optimistic: picks the better one per draw)

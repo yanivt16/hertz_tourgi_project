@@ -1,0 +1,16 @@
+mlx-community/Qwen2.5-0.5B-Instruct-4bit / dem: 500 tweets in 20s, accuracy at 0 0.504, share called Democrat 1.00
+mlx-community/Qwen2.5-0.5B-Instruct-4bit / rep: 500 tweets in 19s, accuracy at 0 0.496, share called Democrat 0.00
+mlx-community/Qwen3-0.6B-4bit / dem: 500 tweets in 26s, accuracy at 0 0.556, share called Democrat 0.28
+mlx-community/Qwen3-0.6B-4bit / rep: 500 tweets in 27s, accuracy at 0 0.416, share called Democrat 0.58
+mlx-community/Qwen2.5-1.5B-Instruct-4bit / dem: 500 tweets in 54s, accuracy at 0 0.540, share called Democrat 0.10
+mlx-community/Qwen2.5-1.5B-Instruct-4bit / rep: 500 tweets in 59s, accuracy at 0 0.496, share called Democrat 0.99
+mlx-community/Qwen3-1.7B-4bit / dem: 500 tweets in 75s, accuracy at 0 0.576, share called Democrat 0.28
+mlx-community/Qwen3-1.7B-4bit / rep: 500 tweets in 71s, accuracy at 0 0.440, share called Democrat 0.33
+mlx-community/Qwen2.5-7B-Instruct-4bit / dem: 500 tweets in 291s, accuracy at 0 0.778, share called Democrat 0.37
+mlx-community/Qwen2.5-7B-Instruct-4bit / rep: 500 tweets in 302s, accuracy at 0 0.666, share called Democrat 0.75
+mlx-community/Qwen3-8B-4bit / dem: 500 tweets in 311s, accuracy at 0 0.752, share called Democrat 0.53
+mlx-community/Qwen3-8B-4bit / rep: 500 tweets in 305s, accuracy at 0 0.658, share called Democrat 0.77
+mlx-community/Meta-Llama-3.1-8B-Instruct-4bit / dem: 500 tweets in 295s, accuracy at 0 0.810, share called Democrat 0.41
+mlx-community/Meta-Llama-3.1-8B-Instruct-4bit / rep: 500 tweets in 295s, accuracy at 0 0.692, share called Democrat 0.78
+mlx-community/gemma-3-12b-it-qat-4bit / dem: 500 tweets in 478s, accuracy at 0 0.842, share called Democrat 0.51
+mlx-community/gemma-3-12b-it-qat-4bit / rep: 500 tweets in 471s, accuracy at 0 0.842, share called Democrat 0.58

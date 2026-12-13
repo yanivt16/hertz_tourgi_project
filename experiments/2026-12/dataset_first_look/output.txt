@@ -1,0 +1,46 @@
+SummEval rows after join: 6400 | per dimension: {'coherence': 1600, 'consistency': 1600, 'fluency': 1600, 'relevance': 1600}
+
+## SummEval coherence, 6 LLMs, gold = expert mean >= 4: 1600 items x 6 raters, positives 42%
+  single raters: gemini_flash 68.6, gemini_pro 70.7, gpt-4o 74.5, llama-31 70.2, gpt-4o-mini 71.6, mistral-v03 58.5
+  detector groups: none
+  Majority (median split) 76.2 | Mean z 78.1 | Dawid-Skene 77.4 | Detector + D&S 77.4 | Detector + mean z 78.1 | FUSE paper (given order) 77.5 | FUSE order-free 78.0
+
+## SummEval consistency, 6 LLMs, gold = expert mean >= 4: 1600 items x 6 raters, positives 90%
+  single raters: gemini_flash 89.8, gemini_pro 90.5, gpt-4o 93.9, llama-31 85.7, gpt-4o-mini 88.7, mistral-v03 52.9
+  detector groups: none
+  Majority (median split) 79.0 | Mean z 94.0 | Dawid-Skene 94.7 | Detector + D&S 94.7 | Detector + mean z 94.0 | FUSE paper (given order) 94.7 | FUSE order-free 94.6
+
+## SummEval relevance, 6 LLMs, gold = expert mean >= 4: 1600 items x 6 raters, positives 56%
+  single raters: gemini_flash 68.2, gemini_pro 68.1, gpt-4o 70.5, llama-31 71.3, gpt-4o-mini 72.7, mistral-v03 53.1
+  detector groups: none
+  Majority (median split) 74.2 | Mean z 77.0 | Dawid-Skene 77.1 | Detector + D&S 77.1 | Detector + mean z 77.0 | FUSE paper (given order) 76.1 | FUSE order-free 77.3
+
+## SummEval coherence, 2 experts + 6 LLMs, gold = third expert >= 4: 1600 items x 8 raters, positives 27%
+  single raters: e0 77.9, e1 79.8, gemini_flash 61.3, gemini_pro 63.6, gpt-4o 63.6, llama-31 60.3, gpt-4o-mini 61.0, mistral-v03 58.0
+  detector groups: [['e0', 'e1']]
+  Majority (median split) 74.2 | Mean z 73.2 | Dawid-Skene 69.9 | Detector + D&S 67.8 | Detector + mean z 70.6 | FUSE paper (given order) 71.9 | FUSE order-free 69.2
+
+## SummEval relevance, 2 experts + 6 LLMs, gold = third expert >= 4: 1600 items x 8 raters, positives 48%
+  single raters: e0 69.3, e1 69.2, gemini_flash 58.1, gemini_pro 57.5, gpt-4o 57.8, llama-31 59.2, gpt-4o-mini 60.1, mistral-v03 51.7
+  detector groups: none
+  Majority (median split) 66.5 | Mean z 65.8 | Dawid-Skene 64.5 | Detector + D&S 64.5 | Detector + mean z 65.8 | FUSE paper (given order) 65.0 | FUSE order-free 63.9
+
+LLMJudge label values per judge: {'NISTRetrieval-instruct0': [0.0, 1.0, 2.0], 'Olz-gpt4o': [0.0, 1.0, 2.0, 3.0], 'RMITIR-llama70B': [0.0, 1.0, 2.0, 3.0, 5.0], 'TREMA-CoT': [0.0, 1.0, 2.0, 3.0], 'h2oloo-zeroshot1': [0.0, 1.0, 2.0, 3.0]}
+
+## LLMJudge (5 of 33 LLM judges), gold = NIST relevance >= 2: 4423 items x 5 raters, positives 27%
+  single raters: NISTRetrieval-instruct0 71.6, Olz-gpt4o 76.9, RMITIR-llama70B 76.2, TREMA-CoT 72.1, h2oloo-zeroshot1 76.1
+  detector groups: [['Olz-gpt4o', 'h2oloo-zeroshot1']]
+  Majority (median split) 78.9 | Mean z 80.3 | Dawid-Skene 79.9 | Detector + D&S 80.0 | Detector + mean z 79.9 | FUSE paper (given order) 80.4 | FUSE order-free 80.4
+
+## Tornberg: 500 tweets x 24 workers; labels per tweet 7; items per worker: [500, 500, 500, 493, 250, 200, 175, 150, 100, 100, 95, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]
+  worker accuracy: 0.81, 0.85, 0.84, 0.83, 0.84, 0.79, 0.82, 0.38, 0.91, 0.76, 0.81, 0.66, 0.86, 0.60, 0.64, 0.72, 0.86, 0.76, 0.74, 0.74, 0.66, 0.76, 0.72, 0.72
+  majority vote accuracy 0.848, AUC of share voting Democrat 92.4
+  experts accuracy: [0.826, 0.846, 0.818]
+
+## AltTest panels, label-free: mean Spearman within LLMs / within humans / across
+  framing: items 2552, humans 4, LLMs 6 | LLM-LLM 0.52 | human-human 0.57 | human-LLM 0.42
+  lgbteen: items 880, humans 4, LLMs 6 | LLM-LLM 0.55 | human-human 0.66 | human-LLM 0.51
+  cebab_stars: items 711, humans 10, LLMs 6 | LLM-LLM nan | human-human 0.69 | human-LLM nan
+  lesion: items 500, humans 6, LLMs 4 | LLM-LLM nan | human-human 0.71 | human-LLM nan
+  10k_prompts: items 1698, humans 13, LLMs 6 | LLM-LLM nan | human-human 0.29 | human-LLM nan
+  summeval: items 6400, humans 3, LLMs 6 | LLM-LLM nan | human-human nan | human-LLM nan

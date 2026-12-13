@@ -5,7 +5,11 @@
      benchmarks", plus one sentence each in Summary and "Where this leaves FUSE", one Next steps
      bullet, one question) is in this mirror only. Copy it into the Google Doc, then regenerate.
      ALSO AHEAD: the appended entry "22 November 2026: DICES-350, tuning and small and demographic rater panels" at the
-     end of this mirror. Append it to the end of the Google Doc as well. -->
+     end of this mirror. Append it to the end of the Google Doc as well.
+     13 Dec 2026: the Google Doc has since been reorganised into tabs (newest update on top, plus
+     Detector, Experiments and Older updates). Its current state is in google_doc_2026-12-13.md next
+     to this file. This mirror still holds the 24 November format, and the entries listed above as
+     "ahead of the Google Doc" are still not in the Google Doc. -->
 
 # FUSE on Human Annotators: Progress Update
 
