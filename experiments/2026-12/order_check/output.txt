@@ -1,0 +1,25 @@
+=== 1. our tci_statistic == naive Eq. 4 (independent implementation) ===
+  seed 0: ours 0.0534051838  naive 0.0534051838
+  seed 1: ours 0.0152225230  naive 0.0152225230
+  seed 2: ours 0.0198365669  naive 0.0198365669
+
+=== 2. Same binarised matrix, fixed thresholds, only the column order changes ===
+  independent raters: Eq.4 as in paper min 0.0093 max 0.0474 (ratio 5.1x) | symmetric min 0.027571 max 0.027571
+  5 independent + 4 sharing errors: Eq.4 as in paper min 0.0204 max 0.2196 (ratio 10.8x) | symmetric min 0.117906 max 0.117906
+
+=== 3. Everything AFTER the thresholds: is it permutation-invariant? (fixed median thresholds) ===
+  independent: max |posterior difference| over 50 orders = 1.11e-15
+  with block: max |posterior difference| over 50 orders = 9.99e-16
+
+=== 4. EXHAUSTIVE search (no coordinate descent at all) on Eq. 4 as written ===
+  Eq.4 as in paper: 7 different global optima over 12 column orders: [(0, 0, 3, 3, 2), (2, 0, 4, 3, 0), (2, 2, 3, 0, 4), (2, 2, 3, 3, 1), (3, 4, 0, 3, 3), (3, 4, 3, 3, 3)]
+  symmetric: 1 different global optima over 12 column orders: [(1, 2, 2, 0, 4)]
+
+=== 5. Full FUSE, paper settings vs order-free, 30 orders ===
+  sim: 9 independent raters: paper 100.0-100.0 | symmetric stat + paper search 100.0-100.0 | paper stat + greedy search 100.0-100.0 | both fixes 99.99-99.99
+  sim: 5 independent + 4 sharing errors: paper 76.1-99.4 | symmetric stat + paper search 80.7-84.4 | paper stat + greedy search 77.0-97.9 | both fixes 83.37-83.37
+  sim: 3 good + 8 weak sharing errors: paper 68.1-69.1 | symmetric stat + paper search 68.5-68.6 | paper stat + greedy search 68.2-68.9 | both fixes 68.62-68.62
+
+=== 6. Real LLM scores on RTE (14 columns from the repo) - statistic only, no gold needed ===
+  (800, 14): Eq.4 as in paper over 200 orders: min 0.014 max 0.084 | symmetric: min 0.049802 max 0.049802
+  thresholds found over 12 orders: paper version 12 different sets | order-free version 1 set(s)

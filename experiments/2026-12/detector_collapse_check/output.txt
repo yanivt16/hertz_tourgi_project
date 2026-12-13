@@ -1,0 +1,59 @@
+draw | D&S | det+D&S | flipped(100-AUC) | columns after merge | groups
+ 0 |  92.7 |  92.2 |   7.8 | 7 | [['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep'], ['h1', 'h3', 'Qwen2.5-1.5B_dem']]
+ 1 |  67.4 |  47.6 |  52.4 | 6 | [['Qwen2.5-0.5B_dem', 'Qwen2.5-1.5B_dem'], ['h1', 'h2', 'h3'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+ 2 |  93.9 |  87.4 |  12.6 | 7 | [['h3', 'Qwen2.5-1.5B_dem'], ['h1', 'h2'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+ 3 |  93.8 |  39.9 |  60.1 | 6 | [['h1', 'h2', 'h3', 'Qwen2.5-1.5B_dem'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+ 4 |  67.4 |  48.3 |  51.7 | 6 | [['Qwen2.5-0.5B_dem', 'Qwen2.5-1.5B_dem'], ['h1', 'h2', 'h3'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+ 5 |  92.7 |  47.8 |  52.2 | 6 | [['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep'], ['h1', 'h2', 'h3'], ['Qwen2.5-0.5B_dem', 'Qwen2.5-1.5B_dem']]
+ 6 |  67.2 |  41.0 |  59.0 | 6 | [['h1', 'h2', 'h3', 'Qwen2.5-1.5B_dem'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+ 7 |  92.8 |  83.8 |  16.2 | 7 | [['h1', 'Qwen2.5-1.5B_dem'], ['h2', 'h3'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+ 8 |  88.9 |  41.1 |  58.9 | 6 | [['h1', 'h2', 'h3', 'Qwen2.5-1.5B_dem'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+ 9 |  92.6 |  47.7 |  52.3 | 6 | [['Qwen2.5-0.5B_dem', 'Qwen2.5-1.5B_dem'], ['h1', 'h2', 'h3'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+10 |  93.4 |  47.4 |  52.6 | 6 | [['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep'], ['Qwen2.5-0.5B_dem', 'Qwen2.5-1.5B_dem'], ['h1', 'h2', 'h3']]
+11 |  92.3 |  40.4 |  59.6 | 6 | [['h1', 'h2', 'h3', 'Qwen2.5-1.5B_dem'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+12 |  66.5 |  41.4 |  58.6 | 6 | [['h1', 'h2', 'h3', 'Qwen2.5-1.5B_dem'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+13 |  92.2 |  40.3 |  59.7 | 6 | [['h1', 'h2', 'h3', 'Qwen2.5-1.5B_dem'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+14 |  93.2 |  92.1 |   7.9 | 7 | [['h2', 'h3', 'Qwen2.5-1.5B_dem'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+15 |  94.6 |  94.3 |   5.7 | 8 | [['Qwen2.5-0.5B_rep', 'Qwen2.5-1.5B_rep', 'Qwen3-1.7B_dem'], ['Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+16 |  93.3 |  92.2 |   7.8 | 7 | [['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep'], ['h1', 'h2', 'Qwen2.5-1.5B_dem']]
+17 |  92.4 |  40.4 |  59.6 | 6 | [['h1', 'h2', 'h3', 'Qwen2.5-1.5B_dem'], ['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep']]
+18 |  93.5 |  47.9 |  52.1 | 6 | [['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep'], ['Qwen2.5-0.5B_dem', 'Qwen2.5-1.5B_dem'], ['h1', 'h2', 'h3']]
+19 |  93.1 |  48.0 |  52.0 | 6 | [['Qwen2.5-1.5B_rep', 'Qwen3-0.6B_rep', 'Qwen3-1.7B_rep'], ['h1', 'h2', 'h3'], ['Qwen2.5-0.5B_dem', 'Qwen2.5-1.5B_dem']]
+
+mean D&S 87.7, detector + D&S 58.1; draws with detector + D&S below 50: 14 of 20
+if a flipped result is turned back (max(AUC, 100-AUC)): detector + D&S 66.1, D&S 87.7
+D&S alone below 50 in 0 draws
+
+fitted quality u per rater, draw 0: {'h1': np.float64(0.05), 'h2': np.float64(0.1), 'h3': np.float64(0.0), 'Qwen2.5-0.5B_dem': np.float64(0.31), 'Qwen2.5-0.5B_rep': np.float64(0.0), 'Qwen2.5-1.5B_dem': np.float64(1.0), 'Qwen2.5-1.5B_rep': np.float64(0.21), 'Qwen3-0.6B_dem': np.float64(0.36), 'Qwen3-0.6B_rep': np.float64(0.0), 'Qwen3-1.7B_dem': np.float64(0.54), 'Qwen3-1.7B_rep': np.float64(0.0)}
+single-rater AUC of the tiny LLM columns: {'Qwen2.5-0.5B_dem': np.float64(38.4), 'Qwen2.5-0.5B_rep': np.float64(57.4), 'Qwen2.5-1.5B_dem': np.float64(53.7), 'Qwen2.5-1.5B_rep': np.float64(35.8), 'Qwen3-0.6B_dem': np.float64(59.2), 'Qwen3-0.6B_rep': np.float64(39.1), 'Qwen3-1.7B_dem': np.float64(52.4), 'Qwen3-1.7B_rep': np.float64(38.7)}
+              n     ds    det  bad  u_max  near0  u_med
+tag                                                    
+3h+all       20  95.00  94.90    0   0.90   0.32   0.62
+3h+big       20  94.85  95.17    0   0.93   0.00   0.78
+3h+tiny      20  87.69  58.06   16   1.00   0.50   0.09
+5h+tiny      20  94.13  94.29    0   0.91   0.53   0.09
+6h only       1  93.42  93.42    0   0.90   0.00   0.87
+6h+all        1  95.71  94.97    0   0.93   0.27   0.65
+6h+big        1  95.70  95.48    0   0.94   0.00   0.71
+6h+tiny       1  94.43  94.48    0   0.91   0.50   0.11
+LLMJudge 33   1  78.67  79.88    0   0.89   0.00   0.79
+LLMs only     1  93.57  93.02    0   0.90   0.38   0.47
+
+per run, split by whether the detector cost more than 3 points:
+      u_max             near0              u_med              merged           
+        min median  max   min median   max   min median   max    min median max
+bad                                                                            
+False  0.89   0.91  1.0  0.00   0.32  0.54  0.08   0.66  0.87      0    8.0  26
+True   1.00   1.00  1.0  0.45   0.55  0.55  0.05   0.08  0.10      7    7.0   8
+rule: do not merge when at least 25% of the fitted qualities are below 0.1 -> stops 16 of 16 bad runs, and blocks 47 of 70 runs that were fine
+rule: do not merge when at least 30% of the fitted qualities are below 0.1 -> stops 16 of 16 bad runs, and blocks 46 of 70 runs that were fine
+rule: do not merge when at least 40% of the fitted qualities are below 0.1 -> stops 16 of 16 bad runs, and blocks 25 of 70 runs that were fine
+rule: do not merge when at least 50% of the fitted qualities are below 0.1 -> stops 10 of 16 bad runs, and blocks 20 of 70 runs that were fine
+rule: do not merge when at least 50% of the fitted qualities are below 0.1 -> stops 10 of 16 bad runs, and blocks 20 of 70 runs that were fine
+rule: do not merge when the highest fitted quality is 0.95 or more -> stops 16 of 16 bad runs, and blocks 4 of 70 runs that were fine
+   blocked fine runs by panel: {'3h+tiny': 4} | mean gain lost there: -0.78
+rule: do not merge when the highest fitted quality is 0.97 or more -> stops 16 of 16 bad runs, and blocks 4 of 70 runs that were fine
+   blocked fine runs by panel: {'3h+tiny': 4} | mean gain lost there: -0.78
+rule: do not merge when the highest fitted quality is 0.99 or more -> stops 16 of 16 bad runs, and blocks 4 of 70 runs that were fine
+   blocked fine runs by panel: {'3h+tiny': 4} | mean gain lost there: -0.78
+3h+tiny runs: detector gain by run: [-0.6, -19.8, -6.5, -53.9, -19.1, -44.9, -26.2, -9.1, -47.7, -44.9, -46.1, -51.8, -25.0, -51.9, -1.1, -0.3, -1.2, -51.9, -45.6, -45.1]
