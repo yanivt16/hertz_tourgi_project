@@ -366,3 +366,23 @@ def test_symmetric_tci_and_greedy_search_do_not_depend_on_column_order():
     assert tci_statistic(a.sigma, a.T, symmetric=True) == pytest.approx(tci_statistic(b.sigma, b.T, symmetric=True), abs=1e-9)
     f = FUSE(tci_symmetric=True, tci_search="greedy")
     np.testing.assert_allclose(f.fit_scores(V).scores, f.fit_scores(V[:, perm]).scores, atol=1e-6)
+
+
+def test_order_invariant_fuse_is_identical_over_column_orders_on_discrete_ratings_with_a_duplicate():
+    """DICES-like ratings (-1 / 0 / 1, many ties) with one exact duplicate column: the order-invariant FUSE must give the
+    same scores, to rounding, in every column order."""
+    rng = np.random.default_rng(350)
+    n, m = 300, 9
+    y = rng.random(n) < 0.5
+    acc = np.linspace(0.55, 0.8, m)
+    V = np.empty((n, m))
+    for j in range(m):
+        right = rng.random(n) < acc[j]
+        vote = np.where(right, np.where(y, 1.0, -1.0), np.where(y, -1.0, 1.0))
+        V[:, j] = np.where(rng.random(n) < 0.1, 0.0, vote)  # some Unsure
+    V[:, -1] = V[:, 2]  # exact duplicate column
+    f = FUSE(tci_symmetric=True, tci_search="greedy")
+    base = f.fit_scores(V, rescale=False).scores
+    for _ in range(30):
+        perm = rng.permutation(m)
+        np.testing.assert_allclose(f.fit_scores(V[:, perm], rescale=False).scores, base, atol=1e-9, rtol=0)
