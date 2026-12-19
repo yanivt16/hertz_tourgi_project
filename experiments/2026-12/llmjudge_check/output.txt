@@ -1,0 +1,62 @@
+4423 items, 33 judges, 25 queries, positives 26.8%
+teams: {NISTRetrieval: 6, Olz: 5, RMITIR: 3, TREMA: 10, h2oloo: 3, prophet: 3, willia: 3}
+label values outside 0-3: {'RMITIR-llama70B': [5.0], 'h2oloo-zeroshot2': [10.0]}
+
+## single judges (AUC)
+  NISTRetrieval: instruct0 71.6, instruct1 71.6, instruct2 71.6, reason0 72.7, reason1 72.7, reason2 72.7
+  Olz: exp 75.8, gpt4o 76.9, halfbin 73.8, multiprompt 76.0, somebin 74.9
+  RMITIR: GPT4o 73.1, llama38b 72.0, llama70B 76.2
+  TREMA: 4prompts 70.4, CoT 72.1, all 72.1, direct 72.0, naiveBdecompose 70.2, nuggets 59.1, other 65.8, questions 68.0, rubric0 61.3, sumdecompose 71.9
+  h2oloo: fewself 76.1, zeroshot1 76.1, zeroshot2 71.2
+  prophet: setting1 71.7, setting2 67.4, setting4 62.4
+  willia: umbrela1 77.0, umbrela2 75.1, umbrela3 75.2
+
+## shared errors: correlation between judges WITHIN the gold class (uses gold; for diagnosis only)
+  same team: 0.56   different teams: 0.51
+    NISTRetrieval: within 0.88, to others 0.50
+    Olz: within 0.68, to others 0.56
+    RMITIR: within 0.60, to others 0.55
+    TREMA: within 0.38, to others 0.44
+    h2oloo: within 0.76, to others 0.56
+    prophet: within 0.53, to others 0.44
+    willia: within 0.92, to others 0.58
+
+## detector (label-free), threshold 0.4
+  group: ['Olz-exp', 'Olz-gpt4o', 'RMITIR-GPT4o', 'h2oloo-fewself', 'h2oloo-zeroshot1', 'h2oloo-zeroshot2', 'willia-umbrela1', 'willia-umbrela2', 'willia-umbrela3']
+  group: ['TREMA-all', 'TREMA-direct']
+  group: ['TREMA-questions', 'TREMA-rubric0']
+  group: ['prophet-setting2', 'prophet-setting4']
+  group: ['Olz-halfbin', 'Olz-multiprompt']
+  group: ['TREMA-naiveBdecompose', 'TREMA-sumdecompose']
+  group: ['NISTRetrieval-instruct0', 'NISTRetrieval-instruct1', 'NISTRetrieval-instruct2', 'NISTRetrieval-reason0', 'NISTRetrieval-reason1', 'NISTRetrieval-reason2', 'TREMA-4prompts']
+  14 columns after merging (from 33); groups that mix teams: 2
+
+## ALL 33 judges (33 judges)
+  Majority vote 80.4 | Mean z 80.4 | Dawid-Skene 78.7 | Detector + mean z 79.7 | Detector + Dawid-Skene 79.9 | FUSE order-free 80.6 | FUSE paper over 6 orders 80.7-80.8 (mean 80.7)  [3s]
+
+## differences on all 33, bootstrap over the 25 queries (95%)
+  Detector + Dawid-Skene minus Dawid-Skene: +1.26 [+0.18, +2.47]
+  Detector + mean z minus Mean z: -0.70 [-1.96, +0.65]
+  FUSE order-free minus Dawid-Skene: +1.96 [+0.79, +3.36]
+  FUSE order-free minus Mean z: +0.14 [-0.41, +0.53]
+  Mean z minus Dawid-Skene: +1.81 [+0.49, +3.20]
+  Detector + Dawid-Skene minus Mean z: -0.53 [-1.35, +0.40]
+
+## one judge per team (best of each; uses gold to pick, for reference) (7 judges)
+  Majority vote 80.8 | Mean z 80.5 | Dawid-Skene 80.3 | Detector + mean z 79.9 | Detector + Dawid-Skene 79.9 | FUSE order-free 80.8 | FUSE paper over 6 orders 80.6-80.8 (mean 80.8)  [0s]
+
+## one random judge per team (7 judges)
+  Majority vote 80.2 | Mean z 80.2 | Dawid-Skene 80.1 | Detector + mean z 79.7 | Detector + Dawid-Skene 79.6 | FUSE order-free 80.3 | FUSE paper over 6 orders 79.7-80.7 (mean 80.5)  [0s]
+
+## all TREMA variants + one judge from each other team (16 judges)
+  Majority vote 80.1 | Mean z 80.2 | Dawid-Skene 80.2 | Detector + mean z 79.2 | Detector + Dawid-Skene 79.5 | FUSE order-free 80.5 | FUSE paper over 6 orders 80.3-80.7 (mean 80.5)  [0s]
+
+## all NISTRetrieval variants + one judge from each other team (12 judges)
+  Majority vote 79.3 | Mean z 79.4 | Dawid-Skene 77.2 | Detector + mean z 78.8 | Detector + Dawid-Skene 78.3 | FUSE order-free 78.6 | FUSE paper over 6 orders 78.6-80.1 (mean 78.9)  [0s]
+
+## all Olz variants + one judge from each other team (11 judges)
+  Majority vote 80.6 | Mean z 80.6 | Dawid-Skene 80.4 | Detector + mean z 79.2 | Detector + Dawid-Skene 79.6 | FUSE order-free 80.8 | FUSE paper over 6 orders 80.7-80.8 (mean 80.8)  [0s]
+
+## the 17 weakest judges (17 judges)
+  Majority vote 78.3 | Mean z 78.8 | Dawid-Skene 78.6 | Detector + mean z 78.7 | Detector + Dawid-Skene 78.7 | FUSE order-free 78.6 | FUSE paper over 6 orders 78.3-78.6 (mean 78.5)  [1s]
+  teams in it: {NISTRetrieval: 3, RMITIR: 1, TREMA: 9, h2oloo: 1, prophet: 3}
