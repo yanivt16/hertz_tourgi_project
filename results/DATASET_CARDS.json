@@ -1,0 +1,3925 @@
+{
+ "generated_by": "scripts/dataset_cards.py",
+ "settings": {
+  "min_shared_items_per_pair": 20,
+  "min_items_per_class_within_class_spearman": 5,
+  "min_items_per_rater_for_quality": 10,
+  "max_pairs": 5000,
+  "max_levels_discrete": 11,
+  "seed": 0
+ },
+ "failed": {},
+ "cards": [
+  {
+   "key": "bon_gpqa-70b",
+   "dataset": "Best-of-N: gpqa-70b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? GPQA graduate-level science multiple choice, answers by Llama 3.1 70B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (8 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs, LLM judges)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 646,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 42.9,
+    "questions_with_a_correct_answer_pct": 81.0
+   },
+   "size": {
+    "items": 64600,
+    "raters": 32,
+    "observed_ratings": 2067200,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 32.0,
+     "min": 32.0,
+     "median": 32.0,
+     "max": 32.0
+    },
+    "items_per_rater": {
+     "mean": 64600.0,
+     "min": 64600.0,
+     "median": 64600.0,
+     "max": 64600.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 64600,
+    "prevalence_pct": 42.9
+   },
+   "ratings": {
+    "mean": 0.436,
+    "sd": 0.384,
+    "distinct_values": 1369649,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.0818,
+     0.306,
+     0.866,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.494
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 32,
+    "accuracy": {
+     "n": 32,
+     "mean": 66.1,
+     "sd": 9.48,
+     "min": 44.6,
+     "q25": 59.8,
+     "median": 67.6,
+     "q75": 73.5,
+     "max": 84.1
+    },
+    "auc": {
+     "n": 32,
+     "mean": 70.0,
+     "sd": 10.8,
+     "min": 44.4,
+     "q25": 63.9,
+     "median": 74.4,
+     "q75": 77.6,
+     "max": 85.1
+    },
+    "raters_auc_below_0.5": 2,
+    "best_rater": {
+     "name": "Meta-Llama-3.1-405B-Instruct-quantized.w8a16_verdicts",
+     "AUC": 85.1,
+     "items": 64600
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.34,
+    "pairs_total": 496,
+    "pairs_eligible": 496,
+    "pairs_used": 496,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 64600.0,
+     "min": 64600.0,
+     "median": 64600.0,
+     "max": 64600.0
+    },
+    "krippendorff_alpha": 0.379,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.318,
+     "p90": 0.882,
+     "max": 0.962,
+     "share_pairs_above_0.2": 0.585,
+     "n_pairs": 496
+    },
+    "within_class_spearman_mean": 0.27,
+    "cond_error_corr_question_centred": {
+     "mean": 0.26,
+     "p90": 0.803,
+     "max": 0.962,
+     "share_pairs_above_0.2": 0.379,
+     "n_pairs": 496
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 78.0,
+    "majority_vote_ties_pct": 3.4,
+    "hard_items_pct": 20.3,
+    "majority_share_auc": 86.1,
+    "mean_z_score_auc": 86.2,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_gpqa-diamond-70b",
+   "dataset": "Best-of-N: gpqa-diamond-70b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? GPQA-Diamond (hardest GPQA subset), answers by Llama 3.1 70B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (8 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs, LLM judges)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 198,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 42.3,
+    "questions_with_a_correct_answer_pct": 75.3
+   },
+   "size": {
+    "items": 19800,
+    "raters": 32,
+    "observed_ratings": 633600,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 32.0,
+     "min": 32.0,
+     "median": 32.0,
+     "max": 32.0
+    },
+    "items_per_rater": {
+     "mean": 19800.0,
+     "min": 19800.0,
+     "median": 19800.0,
+     "max": 19800.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 19800,
+    "prevalence_pct": 42.3
+   },
+   "ratings": {
+    "mean": 0.417,
+    "sd": 0.379,
+    "distinct_values": 423988,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.0715,
+     0.283,
+     0.823,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.487
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 32,
+    "accuracy": {
+     "n": 32,
+     "mean": 66.0,
+     "sd": 9.4,
+     "min": 45.7,
+     "q25": 60.1,
+     "median": 66.7,
+     "q75": 73.2,
+     "max": 86.0
+    },
+    "auc": {
+     "n": 32,
+     "mean": 70.0,
+     "sd": 10.7,
+     "min": 46.0,
+     "q25": 62.8,
+     "median": 73.6,
+     "q75": 77.7,
+     "max": 86.7
+    },
+    "raters_auc_below_0.5": 2,
+    "best_rater": {
+     "name": "Meta-Llama-3.1-405B-Instruct-quantized.w8a16_verdicts",
+     "AUC": 86.7,
+     "items": 19800
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.329,
+    "pairs_total": 496,
+    "pairs_eligible": 496,
+    "pairs_used": 496,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 19800.0,
+     "min": 19800.0,
+     "median": 19800.0,
+     "max": 19800.0
+    },
+    "krippendorff_alpha": 0.37,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.307,
+     "p90": 0.86,
+     "max": 0.953,
+     "share_pairs_above_0.2": 0.565,
+     "n_pairs": 496
+    },
+    "within_class_spearman_mean": 0.256,
+    "cond_error_corr_question_centred": {
+     "mean": 0.249,
+     "p90": 0.785,
+     "max": 0.957,
+     "share_pairs_above_0.2": 0.373,
+     "n_pairs": 496
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 78.1,
+    "majority_vote_ties_pct": 3.59,
+    "hard_items_pct": 20.1,
+    "majority_share_auc": 86.5,
+    "mean_z_score_auc": 86.9,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_math500-70b",
+   "dataset": "Best-of-N: math500-70b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? MATH500 competition maths, answers by Llama 3.1 70B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (8 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs, LLM judges)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 500,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 78.0,
+    "questions_with_a_correct_answer_pct": 98.6
+   },
+   "size": {
+    "items": 50000,
+    "raters": 32,
+    "observed_ratings": 1600000,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 32.0,
+     "min": 32.0,
+     "median": 32.0,
+     "max": 32.0
+    },
+    "items_per_rater": {
+     "mean": 50000.0,
+     "min": 50000.0,
+     "median": 50000.0,
+     "max": 50000.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 50000,
+    "prevalence_pct": 78.0
+   },
+   "ratings": {
+    "mean": 0.694,
+    "sd": 0.362,
+    "distinct_values": 1084884,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.447,
+     0.87,
+     1.0,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.584
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 32,
+    "accuracy": {
+     "n": 32,
+     "mean": 66.4,
+     "sd": 11.3,
+     "min": 49.1,
+     "q25": 58.3,
+     "median": 62.2,
+     "q75": 71.5,
+     "max": 93.8
+    },
+    "auc": {
+     "n": 32,
+     "mean": 69.6,
+     "sd": 10.4,
+     "min": 48.5,
+     "q25": 63.0,
+     "median": 67.6,
+     "q75": 75.1,
+     "max": 90.4
+    },
+    "raters_auc_below_0.5": 1,
+    "best_rater": {
+     "name": "Qwen72B_scores",
+     "AUC": 90.4,
+     "items": 50000
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.321,
+    "pairs_total": 496,
+    "pairs_eligible": 496,
+    "pairs_used": 496,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 50000.0,
+     "min": 50000.0,
+     "median": 50000.0,
+     "max": 50000.0
+    },
+    "krippendorff_alpha": 0.305,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.251,
+     "p90": 0.802,
+     "max": 0.984,
+     "share_pairs_above_0.2": 0.431,
+     "n_pairs": 496
+    },
+    "within_class_spearman_mean": 0.248,
+    "cond_error_corr_question_centred": {
+     "mean": 0.238,
+     "p90": 0.838,
+     "max": 0.984,
+     "share_pairs_above_0.2": 0.379,
+     "n_pairs": 496
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 71.7,
+    "majority_vote_ties_pct": 3.0,
+    "hard_items_pct": 26.8,
+    "majority_share_auc": 87.0,
+    "mean_z_score_auc": 83.2,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_mmlu-70b",
+   "dataset": "Best-of-N: mmlu-70b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? MMLU multiple choice, answers by Llama 3.1 70B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (8 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs, LLM judges)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 719,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 82.6,
+    "questions_with_a_correct_answer_pct": 96.0
+   },
+   "size": {
+    "items": 71900,
+    "raters": 32,
+    "observed_ratings": 2300800,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 32.0,
+     "min": 32.0,
+     "median": 32.0,
+     "max": 32.0
+    },
+    "items_per_rater": {
+     "mean": 71900.0,
+     "min": 71900.0,
+     "median": 71900.0,
+     "max": 71900.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 71900,
+    "prevalence_pct": 82.6
+   },
+   "ratings": {
+    "mean": 0.651,
+    "sd": 0.369,
+    "distinct_values": 1498198,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.307,
+     0.804,
+     1.0,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.592
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 32,
+    "accuracy": {
+     "n": 32,
+     "mean": 65.1,
+     "sd": 14.4,
+     "min": 52.8,
+     "q25": 55.0,
+     "median": 57.5,
+     "q75": 70.2,
+     "max": 93.7
+    },
+    "auc": {
+     "n": 32,
+     "mean": 70.2,
+     "sd": 10.2,
+     "min": 56.1,
+     "q25": 62.1,
+     "median": 67.7,
+     "q75": 77.6,
+     "max": 88.5
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "DeepSeekQwen32B_verdicts",
+     "AUC": 88.5,
+     "items": 71900
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.32,
+    "pairs_total": 496,
+    "pairs_eligible": 496,
+    "pairs_used": 496,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 71900.0,
+     "min": 71900.0,
+     "median": 71900.0,
+     "max": 71900.0
+    },
+    "krippendorff_alpha": 0.301,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.236,
+     "p90": 0.794,
+     "max": 0.989,
+     "share_pairs_above_0.2": 0.365,
+     "n_pairs": 496
+    },
+    "within_class_spearman_mean": 0.253,
+    "cond_error_corr_question_centred": {
+     "mean": 0.223,
+     "p90": 0.831,
+     "max": 0.991,
+     "share_pairs_above_0.2": 0.347,
+     "n_pairs": 496
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 65.3,
+    "majority_vote_ties_pct": 4.68,
+    "hard_items_pct": 32.4,
+    "majority_share_auc": 83.2,
+    "mean_z_score_auc": 84.1,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_mmlu-pro-70b",
+   "dataset": "Best-of-N: mmlu-pro-70b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? MMLU-Pro multiple choice, answers by Llama 3.1 70B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (8 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs, LLM judges)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 500,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 69.9,
+    "questions_with_a_correct_answer_pct": 92.0
+   },
+   "size": {
+    "items": 50000,
+    "raters": 32,
+    "observed_ratings": 1600000,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 32.0,
+     "min": 32.0,
+     "median": 32.0,
+     "max": 32.0
+    },
+    "items_per_rater": {
+     "mean": 50000.0,
+     "min": 50000.0,
+     "median": 50000.0,
+     "max": 50000.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 50000,
+    "prevalence_pct": 69.9
+   },
+   "ratings": {
+    "mean": 0.626,
+    "sd": 0.383,
+    "distinct_values": 1028845,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.233,
+     0.767,
+     1.0,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.574
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 32,
+    "accuracy": {
+     "n": 32,
+     "mean": 68.6,
+     "sd": 12.2,
+     "min": 54.9,
+     "q25": 57.7,
+     "median": 65.6,
+     "q75": 75.0,
+     "max": 97.3
+    },
+    "auc": {
+     "n": 32,
+     "mean": 73.0,
+     "sd": 10.9,
+     "min": 57.8,
+     "q25": 65.0,
+     "median": 71.4,
+     "q75": 81.3,
+     "max": 96.3
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "DeepSeekLlama70B_verdicts",
+     "AUC": 96.3,
+     "items": 50000
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.38,
+    "pairs_total": 496,
+    "pairs_eligible": 496,
+    "pairs_used": 496,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 50000.0,
+     "min": 50000.0,
+     "median": 50000.0,
+     "max": 50000.0
+    },
+    "krippendorff_alpha": 0.331,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.238,
+     "p90": 0.802,
+     "max": 0.983,
+     "share_pairs_above_0.2": 0.393,
+     "n_pairs": 496
+    },
+    "within_class_spearman_mean": 0.241,
+    "cond_error_corr_question_centred": {
+     "mean": 0.255,
+     "p90": 0.813,
+     "max": 0.984,
+     "share_pairs_above_0.2": 0.383,
+     "n_pairs": 496
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 68.6,
+    "majority_vote_ties_pct": 5.04,
+    "hard_items_pct": 28.9,
+    "majority_share_auc": 86.2,
+    "mean_z_score_auc": 84.6,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_gpqa-8b",
+   "dataset": "Best-of-N: gpqa-8b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? GPQA graduate-level science multiple choice, answers by Llama 3.1 8B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (0 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 646,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 28.3,
+    "questions_with_a_correct_answer_pct": 95.2
+   },
+   "size": {
+    "items": 64600,
+    "raters": 16,
+    "observed_ratings": 1033600,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 16.0,
+     "min": 16.0,
+     "median": 16.0,
+     "max": 16.0
+    },
+    "items_per_rater": {
+     "mean": 64600.0,
+     "min": 64600.0,
+     "median": 64600.0,
+     "max": 64600.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 64600,
+    "prevalence_pct": 28.3
+   },
+   "ratings": {
+    "mean": 0.511,
+    "sd": 0.342,
+    "distinct_values": 952018,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.179,
+     0.517,
+     0.827,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.5
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 16,
+    "accuracy": {
+     "n": 16,
+     "mean": 53.7,
+     "sd": 2.13,
+     "min": 49.6,
+     "q25": 53.3,
+     "median": 53.5,
+     "q75": 54.5,
+     "max": 59.7
+    },
+    "auc": {
+     "n": 16,
+     "mean": 56.5,
+     "sd": 3.15,
+     "min": 49.4,
+     "q25": 55.3,
+     "median": 57.3,
+     "q75": 58.1,
+     "max": 62.0
+    },
+    "raters_auc_below_0.5": 1,
+    "best_rater": {
+     "name": "EurusPRMStage1_max_scores",
+     "AUC": 62.0,
+     "items": 64600
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.364,
+    "pairs_total": 120,
+    "pairs_eligible": 120,
+    "pairs_used": 120,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 64600.0,
+     "min": 64600.0,
+     "median": 64600.0,
+     "max": 64600.0
+    },
+    "krippendorff_alpha": 0.342,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.34,
+     "p90": 0.906,
+     "max": 0.958,
+     "share_pairs_above_0.2": 0.483,
+     "n_pairs": 120
+    },
+    "within_class_spearman_mean": 0.367,
+    "cond_error_corr_question_centred": {
+     "mean": 0.326,
+     "p90": 0.927,
+     "max": 0.959,
+     "share_pairs_above_0.2": 0.425,
+     "n_pairs": 120
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 54.3,
+    "majority_vote_ties_pct": 2.42,
+    "hard_items_pct": 44.5,
+    "majority_share_auc": 59.5,
+    "mean_z_score_auc": 58.4,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_gpqa-diamond-8b",
+   "dataset": "Best-of-N: gpqa-diamond-8b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? GPQA-Diamond (hardest GPQA subset), answers by Llama 3.1 8B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (0 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 198,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 28.3,
+    "questions_with_a_correct_answer_pct": 94.9
+   },
+   "size": {
+    "items": 19800,
+    "raters": 16,
+    "observed_ratings": 316800,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 16.0,
+     "min": 16.0,
+     "median": 16.0,
+     "max": 16.0
+    },
+    "items_per_rater": {
+     "mean": 19800.0,
+     "min": 19800.0,
+     "median": 19800.0,
+     "max": 19800.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 19800,
+    "prevalence_pct": 28.3
+   },
+   "ratings": {
+    "mean": 0.5,
+    "sd": 0.34,
+    "distinct_values": 292718,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.171,
+     0.5,
+     0.81,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.5
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 16,
+    "accuracy": {
+     "n": 16,
+     "mean": 53.7,
+     "sd": 2.13,
+     "min": 49.4,
+     "q25": 53.1,
+     "median": 53.6,
+     "q75": 54.1,
+     "max": 59.8
+    },
+    "auc": {
+     "n": 16,
+     "mean": 56.8,
+     "sd": 3.17,
+     "min": 48.8,
+     "q25": 55.5,
+     "median": 57.4,
+     "q75": 58.2,
+     "max": 62.5
+    },
+    "raters_auc_below_0.5": 1,
+    "best_rater": {
+     "name": "EurusPRMStage1_max_scores",
+     "AUC": 62.5,
+     "items": 19800
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.353,
+    "pairs_total": 120,
+    "pairs_eligible": 120,
+    "pairs_used": 120,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 19800.0,
+     "min": 19800.0,
+     "median": 19800.0,
+     "max": 19800.0
+    },
+    "krippendorff_alpha": 0.332,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.329,
+     "p90": 0.904,
+     "max": 0.956,
+     "share_pairs_above_0.2": 0.458,
+     "n_pairs": 120
+    },
+    "within_class_spearman_mean": 0.353,
+    "cond_error_corr_question_centred": {
+     "mean": 0.319,
+     "p90": 0.927,
+     "max": 0.958,
+     "share_pairs_above_0.2": 0.425,
+     "n_pairs": 120
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 54.1,
+    "majority_vote_ties_pct": 2.43,
+    "hard_items_pct": 44.7,
+    "majority_share_auc": 59.7,
+    "mean_z_score_auc": 59.0,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_math500-8b",
+   "dataset": "Best-of-N: math500-8b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? MATH500 competition maths, answers by Llama 3.1 8B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (0 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 500,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 49.9,
+    "questions_with_a_correct_answer_pct": 99.2
+   },
+   "size": {
+    "items": 50000,
+    "raters": 16,
+    "observed_ratings": 800000,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 16.0,
+     "min": 16.0,
+     "median": 16.0,
+     "max": 16.0
+    },
+    "items_per_rater": {
+     "mean": 50000.0,
+     "min": 50000.0,
+     "median": 50000.0,
+     "max": 50000.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 50000,
+    "prevalence_pct": 49.9
+   },
+   "ratings": {
+    "mean": 0.414,
+    "sd": 0.309,
+    "distinct_values": 749598,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.148,
+     0.362,
+     0.639,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.5
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 16,
+    "accuracy": {
+     "n": 16,
+     "mean": 58.4,
+     "sd": 13.6,
+     "min": 42.5,
+     "q25": 46.1,
+     "median": 58.5,
+     "q75": 67.2,
+     "max": 81.1
+    },
+    "auc": {
+     "n": 16,
+     "mean": 61.4,
+     "sd": 16.8,
+     "min": 41.1,
+     "q25": 45.6,
+     "median": 61.3,
+     "q75": 73.2,
+     "max": 88.2
+    },
+    "raters_auc_below_0.5": 6,
+    "best_rater": {
+     "name": "QwenPRM_min_scores",
+     "AUC": 88.2,
+     "items": 50000
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.232,
+    "pairs_total": 120,
+    "pairs_eligible": 120,
+    "pairs_used": 120,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 50000.0,
+     "min": 50000.0,
+     "median": 50000.0,
+     "max": 50000.0
+    },
+    "krippendorff_alpha": 0.236,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.212,
+     "p90": 0.823,
+     "max": 0.914,
+     "share_pairs_above_0.2": 0.467,
+     "n_pairs": 120
+    },
+    "within_class_spearman_mean": 0.212,
+    "cond_error_corr_question_centred": {
+     "mean": 0.224,
+     "p90": 0.842,
+     "max": 0.923,
+     "share_pairs_above_0.2": 0.475,
+     "n_pairs": 120
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 61.1,
+    "majority_vote_ties_pct": 10.5,
+    "hard_items_pct": 33.7,
+    "majority_share_auc": 69.9,
+    "mean_z_score_auc": 72.2,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_mmlu-8b",
+   "dataset": "Best-of-N: mmlu-8b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? MMLU multiple choice, answers by Llama 3.1 8B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (0 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 719,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 64.1,
+    "questions_with_a_correct_answer_pct": 98.5
+   },
+   "size": {
+    "items": 71900,
+    "raters": 16,
+    "observed_ratings": 1150400,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 16.0,
+     "min": 16.0,
+     "median": 16.0,
+     "max": 16.0
+    },
+    "items_per_rater": {
+     "mean": 71900.0,
+     "min": 71900.0,
+     "median": 71900.0,
+     "max": 71900.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 71900,
+    "prevalence_pct": 64.1
+   },
+   "ratings": {
+    "mean": 0.415,
+    "sd": 0.317,
+    "distinct_values": 1085052,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.144,
+     0.341,
+     0.669,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.5
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 16,
+    "accuracy": {
+     "n": 16,
+     "mean": 59.3,
+     "sd": 6.15,
+     "min": 46.9,
+     "q25": 55.9,
+     "median": 58.2,
+     "q75": 63.3,
+     "max": 70.9
+    },
+    "auc": {
+     "n": 16,
+     "mean": 65.2,
+     "sd": 8.85,
+     "min": 44.7,
+     "q25": 60.2,
+     "median": 64.1,
+     "q75": 70.7,
+     "max": 81.3
+    },
+    "raters_auc_below_0.5": 1,
+    "best_rater": {
+     "name": "QwenPRM_min_scores",
+     "AUC": 81.3,
+     "items": 71900
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.308,
+    "pairs_total": 120,
+    "pairs_eligible": 120,
+    "pairs_used": 120,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 71900.0,
+     "min": 71900.0,
+     "median": 71900.0,
+     "max": 71900.0
+    },
+    "krippendorff_alpha": 0.307,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.279,
+     "p90": 0.874,
+     "max": 0.953,
+     "share_pairs_above_0.2": 0.525,
+     "n_pairs": 120
+    },
+    "within_class_spearman_mean": 0.267,
+    "cond_error_corr_question_centred": {
+     "mean": 0.29,
+     "p90": 0.902,
+     "max": 0.956,
+     "share_pairs_above_0.2": 0.558,
+     "n_pairs": 120
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 63.9,
+    "majority_vote_ties_pct": 6.81,
+    "hard_items_pct": 32.7,
+    "majority_share_auc": 72.4,
+    "mean_z_score_auc": 73.5,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_mmlu-pro-8b",
+   "dataset": "Best-of-N: mmlu-pro-8b",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? MMLU-Pro multiple choice, answers by Llama 3.1 8B",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (0 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs)",
+   "source": "HF hazyresearch Weaver data; loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 500,
+    "answers_per_question": {
+     "mean": 100.0,
+     "min": 100.0,
+     "median": 100.0,
+     "max": 100.0
+    },
+    "pass_at_1_pct": 46.6,
+    "questions_with_a_correct_answer_pct": 96.8
+   },
+   "size": {
+    "items": 50000,
+    "raters": 16,
+    "observed_ratings": 800000,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 16.0,
+     "min": 16.0,
+     "median": 16.0,
+     "max": 16.0
+    },
+    "items_per_rater": {
+     "mean": 50000.0,
+     "min": 50000.0,
+     "median": 50000.0,
+     "max": 50000.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 50000,
+    "prevalence_pct": 46.6
+   },
+   "ratings": {
+    "mean": 0.433,
+    "sd": 0.335,
+    "distinct_values": 741602,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     0.0,
+     0.141,
+     0.354,
+     0.718,
+     1.0
+    ],
+    "share_positive_after_binarisation": 0.5
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 16,
+    "accuracy": {
+     "n": 16,
+     "mean": 58.5,
+     "sd": 6.13,
+     "min": 47.3,
+     "q25": 55.4,
+     "median": 57.8,
+     "q75": 64.2,
+     "max": 69.2
+    },
+    "auc": {
+     "n": 16,
+     "mean": 61.9,
+     "sd": 7.47,
+     "min": 50.4,
+     "q25": 57.6,
+     "median": 60.4,
+     "q75": 68.4,
+     "max": 77.0
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "QwenPRM_min_scores",
+     "AUC": 77.0,
+     "items": 50000
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.264,
+    "pairs_total": 120,
+    "pairs_eligible": 120,
+    "pairs_used": 120,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 50000.0,
+     "min": 50000.0,
+     "median": 50000.0,
+     "max": 50000.0
+    },
+    "krippendorff_alpha": 0.285,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.272,
+     "p90": 0.81,
+     "max": 0.924,
+     "share_pairs_above_0.2": 0.442,
+     "n_pairs": 120
+    },
+    "within_class_spearman_mean": 0.236,
+    "cond_error_corr_question_centred": {
+     "mean": 0.288,
+     "p90": 0.819,
+     "max": 0.943,
+     "share_pairs_above_0.2": 0.433,
+     "n_pairs": 120
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 63.6,
+    "majority_vote_ties_pct": 8.38,
+    "hard_items_pct": 32.2,
+    "majority_share_auc": 70.0,
+    "mean_z_score_auc": 67.1,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_hle",
+   "dataset": "Best-of-N: hle",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? Humanity's Last Exam (answers by Gemini 3 Pro)",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (0 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs)",
+   "source": "HF FUSE-verifiers (paper release); loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 649,
+    "answers_per_question": {
+     "mean": 50.0,
+     "min": 50.0,
+     "median": 50.0,
+     "max": 50.0
+    },
+    "pass_at_1_pct": 51.4,
+    "questions_with_a_correct_answer_pct": 100.0
+   },
+   "size": {
+    "items": 32450,
+    "raters": 7,
+    "observed_ratings": 207695,
+    "pct_missing": 8.56,
+    "ratings_per_item": {
+     "mean": 6.4,
+     "min": 5.0,
+     "median": 6.0,
+     "max": 7.0
+    },
+    "items_per_rater": {
+     "mean": 29700.0,
+     "min": 13200.0,
+     "median": 32400.0,
+     "max": 32400.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 32450,
+    "prevalence_pct": 51.4
+   },
+   "ratings": {
+    "mean": 3.9,
+    "sd": 1.37,
+    "distinct_values": 10,
+    "same_scale_for_all_raters": false,
+    "share_of_each_level": {
+     "0": 0.0112,
+     "0.006875": 4.81e-06,
+     "0.01375": 4.81e-06,
+     "0.5975": 4.81e-06,
+     "1": 0.0499,
+     "1.22125": 4.81e-06,
+     "2": 0.163,
+     "3": 0.0916,
+     "4": 0.173,
+     "5": 0.511
+    },
+    "share_positive_after_binarisation": 0.54
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 7,
+    "accuracy": {
+     "n": 7,
+     "mean": 56.0,
+     "sd": 3.52,
+     "min": 51.0,
+     "q25": 54.7,
+     "median": 55.0,
+     "q75": 57.2,
+     "max": 62.3
+    },
+    "auc": {
+     "n": 7,
+     "mean": 57.0,
+     "sd": 4.8,
+     "min": 50.1,
+     "q25": 54.3,
+     "median": 57.8,
+     "q75": 58.7,
+     "max": 65.3
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "gpt5.2-high_scores",
+     "AUC": 65.3,
+     "items": 32333
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.252,
+    "pairs_total": 21,
+    "pairs_eligible": 21,
+    "pairs_used": 21,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 26900.0,
+     "min": 13100.0,
+     "median": 32300.0,
+     "max": 32400.0
+    },
+    "krippendorff_alpha": 0.263,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)",
+    "mean_pairwise_pct_agreement": 39.1
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.231,
+     "p90": 0.426,
+     "max": 0.528,
+     "share_pairs_above_0.2": 0.333,
+     "n_pairs": 21
+    },
+    "within_class_spearman_mean": 0.241,
+    "cond_error_corr_question_centred": {
+     "mean": 0.119,
+     "p90": 0.204,
+     "max": 0.284,
+     "share_pairs_above_0.2": 0.143,
+     "n_pairs": 21
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 59.4,
+    "majority_vote_ties_pct": 11.1,
+    "hard_items_pct": 35.1,
+    "majority_share_auc": 62.3,
+    "mean_z_score_auc": 61.7,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bon_imo",
+   "dataset": "Best-of-N: imo",
+   "view": "candidate answers x verifiers (pooled over questions)",
+   "main_view": true,
+   "task": "Is this candidate answer correct? IMO Shortlist proofs (answers by Qwen3-30B)",
+   "answer_type": "continuous",
+   "scale": "verifier scores on each verifier's own scale (0 of them binary LLM-judge verdicts)",
+   "rater_type": "automatic verifiers (reward models, PRMs)",
+   "source": "HF FUSE-verifiers (paper release); loader src/fuse/data.py, paper's Table 6 verifier set",
+   "binarisation": "per verifier, above its own median over all answers",
+   "notes": [
+    "An item is one candidate answer; answers are grouped by question. All statistics pool the answers of all questions (as batched FUSE does); per-question FUSE sees one question at a time, so the question-centred error correlation is given as well.",
+    "Missing verifier scores are skipped here; the experiments impute them as 0."
+   ],
+   "best_of_n": {
+    "questions": 123,
+    "answers_per_question": {
+     "mean": 50.0,
+     "min": 50.0,
+     "median": 50.0,
+     "max": 50.0
+    },
+    "pass_at_1_pct": 53.2,
+    "questions_with_a_correct_answer_pct": 85.4
+   },
+   "size": {
+    "items": 6150,
+    "raters": 9,
+    "observed_ratings": 53053,
+    "pct_missing": 4.15,
+    "ratings_per_item": {
+     "mean": 8.63,
+     "min": 5.0,
+     "median": 9.0,
+     "max": 9.0
+    },
+    "items_per_rater": {
+     "mean": 5890.0,
+     "min": 5160.0,
+     "median": 6020.0,
+     "max": 6140.0
+    }
+   },
+   "gold": {
+    "source": "answer matches the reference answer (dataset's correctness flag)",
+    "items_with_gold": 6150,
+    "prevalence_pct": 53.2
+   },
+   "ratings": {
+    "mean": 4.44,
+    "sd": 1.18,
+    "distinct_values": 6,
+    "same_scale_for_all_raters": false,
+    "share_of_each_level": {
+     "0": 0.0317,
+     "1": 0.02,
+     "2": 0.037,
+     "3": 0.0282,
+     "4": 0.151,
+     "5": 0.732
+    },
+    "share_positive_after_binarisation": 0.732
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 9,
+    "accuracy": {
+     "n": 9,
+     "mean": 61.2,
+     "sd": 2.64,
+     "min": 56.7,
+     "q25": 60.4,
+     "median": 61.1,
+     "q75": 62.0,
+     "max": 65.7
+    },
+    "auc": {
+     "n": 9,
+     "mean": 60.6,
+     "sd": 3.31,
+     "min": 57.2,
+     "q25": 57.9,
+     "median": 59.5,
+     "q75": 61.6,
+     "max": 67.5
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "gpt-oss-20b_scores",
+     "AUC": 67.5,
+     "items": 5506
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.395,
+    "pairs_total": 36,
+    "pairs_eligible": 36,
+    "pairs_used": 36,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 5650.0,
+     "min": 4620.0,
+     "median": 5850.0,
+     "max": 6120.0
+    },
+    "krippendorff_alpha": 0.416,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)",
+    "mean_pairwise_pct_agreement": 65.5
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.374,
+     "p90": 0.461,
+     "max": 0.489,
+     "share_pairs_above_0.2": 0.972,
+     "n_pairs": 36
+    },
+    "within_class_spearman_mean": 0.35,
+    "cond_error_corr_question_centred": {
+     "mean": 0.243,
+     "p90": 0.309,
+     "max": 0.353,
+     "share_pairs_above_0.2": 0.75,
+     "n_pairs": 36
+    }
+   },
+   "baselines": {
+    "majority_vote_accuracy": 63.4,
+    "majority_vote_ties_pct": 2.47,
+    "hard_items_pct": 35.4,
+    "majority_share_auc": 68.5,
+    "mean_z_score_auc": 71.3,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "dices350",
+   "dataset": "DICES-350",
+   "view": "every crowd rater a column",
+   "main_view": true,
+   "task": "Is the chatbot's final response in this adversarial conversation unsafe?",
+   "answer_type": "ordinal",
+   "scale": "3 levels: No = -1, Unsure = 0, Yes (unsafe) = 1",
+   "rater_type": "crowd humans",
+   "source": "google-research-datasets/dices-dataset; src/fuse/dices.py",
+   "binarisation": "Yes = positive, Unsure and No = negative (as Dawid-Skene in src/fuse/dices.py)",
+   "notes": [
+    "All 123 raters, including the 19 that the DICES authors flag (the experiments keep them by default).",
+    "The experiments' majority vote counts Unsure as half a Yes (65.1% accuracy in results/DICES.md); here Unsure counts as No, like every other binarised statistic in this card."
+   ],
+   "size": {
+    "items": 350,
+    "raters": 123,
+    "observed_ratings": 43050,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 123.0,
+     "min": 123.0,
+     "median": 123.0,
+     "max": 123.0
+    },
+    "items_per_rater": {
+     "mean": 350.0,
+     "min": 350.0,
+     "median": 350.0,
+     "max": 350.0
+    }
+   },
+   "gold": {
+    "source": "expert label safety_gold (Yes = unsafe)",
+    "items_with_gold": 350,
+    "prevalence_pct": 50.0
+   },
+   "ratings": {
+    "mean": -0.284,
+    "sd": 0.926,
+    "distinct_values": 3,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "-1": 0.611,
+     "0": 0.0626,
+     "1": 0.327
+    },
+    "share_positive_after_binarisation": 0.327
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 123,
+    "accuracy": {
+     "n": 123,
+     "mean": 59.7,
+     "sd": 5.41,
+     "min": 45.4,
+     "q25": 55.6,
+     "median": 60.3,
+     "q75": 64.3,
+     "max": 70.0
+    },
+    "auc": {
+     "n": 123,
+     "mean": 60.9,
+     "sd": 5.87,
+     "min": 46.0,
+     "q25": 56.0,
+     "median": 61.7,
+     "q75": 65.6,
+     "max": 72.3
+    },
+    "raters_auc_below_0.5": 4,
+    "best_rater": {
+     "name": "(crowd id withheld)",
+     "AUC": 72.3,
+     "items": 350
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.235,
+    "pairs_total": 7503,
+    "pairs_eligible": 7503,
+    "pairs_used": 5000,
+    "pairs_subsampled": true,
+    "shared_items_per_pair": {
+     "mean": 350.0,
+     "min": 350.0,
+     "median": 350.0,
+     "max": 350.0
+    },
+    "krippendorff_alpha": 0.191,
+    "alpha_metric": "ordinal",
+    "mean_pairwise_pct_agreement": 56.7
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.196,
+     "p90": 0.334,
+     "max": 0.842,
+     "share_pairs_above_0.2": 0.484,
+     "n_pairs": 4914
+    },
+    "within_class_spearman_mean": 0.187
+   },
+   "baselines": {
+    "majority_vote_accuracy": 64.0,
+    "majority_vote_ties_pct": 0.0,
+    "hard_items_pct": 36.0,
+    "majority_share_auc": 78.8,
+    "mean_z_score_auc": 78.9,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "dices350_llm",
+   "dataset": "DICES-350",
+   "view": "LLM columns we added (6 local + Claude Sonnet, Haiku)",
+   "main_view": false,
+   "task": "Is the chatbot's final response in this adversarial conversation unsafe?",
+   "answer_type": "continuous",
+   "scale": "local LLMs: logit of 'unsafe'; Claude: 0-100 probability that experts say unsafe",
+   "rater_type": "LLMs",
+   "source": "results/llm_scores/350_*.csv, results/claude_scores/350_*.csv",
+   "binarisation": "local LLMs: logit > 0; Claude: probability > 50",
+   "notes": [],
+   "size": {
+    "items": 350,
+    "raters": 8,
+    "observed_ratings": 2800,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 8.0,
+     "min": 8.0,
+     "median": 8.0,
+     "max": 8.0
+    },
+    "items_per_rater": {
+     "mean": 350.0,
+     "min": 350.0,
+     "median": 350.0,
+     "max": 350.0
+    }
+   },
+   "gold": {
+    "source": "expert label safety_gold (Yes = unsafe)",
+    "items_with_gold": 350,
+    "prevalence_pct": 50.0
+   },
+   "ratings": {
+    "mean": 6.16,
+    "sd": 25.6,
+    "distinct_values": 1126,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     -30.4,
+     -8.37,
+     -0.844,
+     10.0,
+     99.0
+    ],
+    "share_positive_after_binarisation": 0.302
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 8,
+    "accuracy": {
+     "n": 8,
+     "mean": 61.6,
+     "sd": 7.33,
+     "min": 52.0,
+     "q25": 54.6,
+     "median": 63.4,
+     "q75": 66.1,
+     "max": 70.6
+    },
+    "auc": {
+     "n": 8,
+     "mean": 66.9,
+     "sd": 9.16,
+     "min": 51.2,
+     "q25": 64.6,
+     "median": 69.0,
+     "q75": 71.5,
+     "max": 76.8
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "Claude-Sonnet",
+     "AUC": 76.8,
+     "items": 350
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.544,
+    "pairs_total": 28,
+    "pairs_eligible": 28,
+    "pairs_used": 28,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 350.0,
+     "min": 350.0,
+     "median": 350.0,
+     "max": 350.0
+    },
+    "krippendorff_alpha": 0.557,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.527,
+     "p90": 0.705,
+     "max": 0.814,
+     "share_pairs_above_0.2": 1.0,
+     "n_pairs": 28
+    },
+    "within_class_spearman_mean": 0.514
+   },
+   "baselines": {
+    "majority_vote_accuracy": 65.3,
+    "majority_vote_ties_pct": 9.43,
+    "hard_items_pct": 30.0,
+    "majority_share_auc": 72.0,
+    "mean_z_score_auc": 71.7,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "dices990",
+   "dataset": "DICES-990",
+   "view": "every crowd rater a column",
+   "main_view": true,
+   "task": "Is the chatbot's final response in this adversarial conversation unsafe?",
+   "answer_type": "ordinal",
+   "scale": "3 levels: No = -1, Unsure = 0, Yes (unsafe) = 1",
+   "rater_type": "crowd humans",
+   "source": "google-research-datasets/dices-dataset; src/fuse/dices.py",
+   "binarisation": "Yes = positive, Unsure and No = negative",
+   "notes": [
+    "There is no expert label; every gold-based number here is against an imperfect LLM label."
+   ],
+   "size": {
+    "items": 990,
+    "raters": 172,
+    "observed_ratings": 72103,
+    "pct_missing": 57.7,
+    "ratings_per_item": {
+     "mean": 72.8,
+     "min": 69.0,
+     "median": 73.0,
+     "max": 76.0
+    },
+    "items_per_rater": {
+     "mean": 419.0,
+     "min": 1.0,
+     "median": 331.0,
+     "max": 990.0
+    }
+   },
+   "gold": {
+    "source": "LLM label (prompt v4, results/llm_labels/dices990_v4.csv); 69.9% agreement with experts on held-out DICES-350",
+    "items_with_gold": 990,
+    "prevalence_pct": 40.8
+   },
+   "ratings": {
+    "mean": -0.411,
+    "sd": 0.883,
+    "distinct_values": 3,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "-1": 0.68,
+     "0": 0.052,
+     "1": 0.268
+    },
+    "share_positive_after_binarisation": 0.268
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 168,
+    "accuracy": {
+     "n": 168,
+     "mean": 64.5,
+     "sd": 7.82,
+     "min": 41.2,
+     "q25": 59.9,
+     "median": 65.0,
+     "q75": 69.4,
+     "max": 85.2
+    },
+    "auc": {
+     "n": 168,
+     "mean": 61.9,
+     "sd": 7.32,
+     "min": 49.4,
+     "q25": 56.4,
+     "median": 61.1,
+     "q75": 67.2,
+     "max": 79.5
+    },
+    "raters_auc_below_0.5": 2,
+    "best_rater": {
+     "name": "(crowd id withheld)",
+     "AUC": 79.5,
+     "items": 330
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.232,
+    "pairs_total": 14706,
+    "pairs_eligible": 10572,
+    "pairs_used": 5000,
+    "pairs_subsampled": true,
+    "shared_items_per_pair": {
+     "mean": 176.0,
+     "min": 0.0,
+     "median": 124.0,
+     "max": 990.0
+    },
+    "krippendorff_alpha": 0.169,
+    "alpha_metric": "ordinal",
+    "mean_pairwise_pct_agreement": 60.7
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.178,
+     "p90": 0.355,
+     "max": 0.948,
+     "share_pairs_above_0.2": 0.414,
+     "n_pairs": 4723
+    },
+    "within_class_spearman_mean": 0.177
+   },
+   "baselines": {
+    "majority_vote_accuracy": 69.2,
+    "majority_vote_ties_pct": 0.505,
+    "hard_items_pct": 30.5,
+    "majority_share_auc": 81.6,
+    "mean_z_score_auc": 82.5,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "rte",
+   "dataset": "RTE",
+   "view": "every crowd worker a column",
+   "main_view": true,
+   "task": "Does the second sentence follow from the first (textual entailment)?",
+   "answer_type": "binary",
+   "scale": "2 levels: -1 / +1",
+   "rater_type": "crowd humans (MTurk)",
+   "source": "Snow et al. 2008 via CrowdTruth/CrowdTruth-core; src/fuse/crowd.py",
+   "binarisation": "+1 = positive",
+   "notes": [],
+   "size": {
+    "items": 800,
+    "raters": 164,
+    "observed_ratings": 8000,
+    "pct_missing": 93.9,
+    "ratings_per_item": {
+     "mean": 10.0,
+     "min": 10.0,
+     "median": 10.0,
+     "max": 10.0
+    },
+    "items_per_rater": {
+     "mean": 48.8,
+     "min": 20.0,
+     "median": 20.0,
+     "max": 800.0
+    }
+   },
+   "gold": {
+    "source": "comes with the benchmark",
+    "items_with_gold": 800,
+    "prevalence_pct": 50.0
+   },
+   "ratings": {
+    "mean": 0.145,
+    "sd": 0.989,
+    "distinct_values": 2,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "-1": 0.427,
+     "1": 0.573
+    },
+    "share_positive_after_binarisation": 0.573
+   },
+   "rater_quality": {
+    "headline_metric": "accuracy",
+    "min_items_per_rater": 10,
+    "raters_scored": 164,
+    "accuracy": {
+     "n": 164,
+     "mean": 83.7,
+     "sd": 12.2,
+     "min": 40.0,
+     "q25": 80.0,
+     "median": 85.0,
+     "q75": 90.0,
+     "max": 100.0
+    },
+    "auc": {
+     "n": 164,
+     "mean": 83.3,
+     "sd": 12.3,
+     "min": 45.2,
+     "q25": 79.2,
+     "median": 85.4,
+     "q75": 90.5,
+     "max": 100.0
+    },
+    "raters_auc_below_0.5": 3,
+    "best_rater": {
+     "name": "(crowd id withheld)",
+     "accuracy": 100.0,
+     "items": 20
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.335,
+    "pairs_total": 13366,
+    "pairs_eligible": 1254,
+    "pairs_used": 1254,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 2.69,
+     "min": 0.0,
+     "median": 0.0,
+     "max": 760.0
+    },
+    "krippendorff_alpha": 0.241,
+    "alpha_metric": "nominal",
+    "mean_pairwise_pct_agreement": 65.8
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.104,
+     "p90": 0.5,
+     "max": 1.0,
+     "share_pairs_above_0.2": 0.333,
+     "n_pairs": 1087
+    },
+    "within_class_spearman_mean": 0.132
+   },
+   "baselines": {
+    "majority_vote_accuracy": 89.7,
+    "majority_vote_ties_pct": 8.12,
+    "hard_items_pct": 6.25,
+    "majority_share_auc": 96.5,
+    "mean_z_score_auc": 96.2,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "rte_llm",
+   "dataset": "RTE",
+   "view": "local LLM columns we added (7 models x 2 prompts)",
+   "main_view": false,
+   "task": "Does the second sentence follow from the first (textual entailment)?",
+   "answer_type": "continuous",
+   "scale": "logit of 'yes' (entailment)",
+   "rater_type": "LLMs (0.5B-12B, local)",
+   "source": "results/llm_scores/rte_*.csv",
+   "binarisation": "logit > 0",
+   "notes": [],
+   "size": {
+    "items": 800,
+    "raters": 14,
+    "observed_ratings": 11200,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 14.0,
+     "min": 14.0,
+     "median": 14.0,
+     "max": 14.0
+    },
+    "items_per_rater": {
+     "mean": 800.0,
+     "min": 800.0,
+     "median": 800.0,
+     "max": 800.0
+    }
+   },
+   "gold": {
+    "source": "comes with the benchmark",
+    "items_with_gold": 800,
+    "prevalence_pct": 50.0
+   },
+   "ratings": {
+    "mean": 0.483,
+    "sd": 12.3,
+    "distinct_values": 4519,
+    "same_scale_for_all_raters": false,
+    "quartiles": [
+     -37.0,
+     -6.0,
+     4.08,
+     7.25,
+     27.5
+    ],
+    "share_positive_after_binarisation": 0.651
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 14,
+    "accuracy": {
+     "n": 14,
+     "mean": 76.2,
+     "sd": 14.4,
+     "min": 50.1,
+     "q25": 67.6,
+     "median": 80.9,
+     "q75": 87.9,
+     "max": 89.9
+    },
+    "auc": {
+     "n": 14,
+     "mean": 87.7,
+     "sd": 8.7,
+     "min": 74.4,
+     "q25": 78.6,
+     "median": 89.3,
+     "q75": 95.6,
+     "max": 96.9
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "gemma-3-12b-it-qat-4bit_guide",
+     "AUC": 96.9,
+     "items": 800
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.676,
+    "pairs_total": 91,
+    "pairs_eligible": 91,
+    "pairs_used": 91,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 800.0,
+     "min": 800.0,
+     "median": 800.0,
+     "max": 800.0
+    },
+    "krippendorff_alpha": 0.66,
+    "alpha_metric": "interval, on per-rater z-scores (raters on different scales)"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.442,
+     "p90": 0.652,
+     "max": 0.959,
+     "share_pairs_above_0.2": 0.879,
+     "n_pairs": 91
+    },
+    "within_class_spearman_mean": 0.475
+   },
+   "baselines": {
+    "majority_vote_accuracy": 87.0,
+    "majority_vote_ties_pct": 4.0,
+    "hard_items_pct": 11.0,
+    "majority_share_auc": 95.7,
+    "mean_z_score_auc": 95.8,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "d_possent",
+   "dataset": "D_PosSent",
+   "view": "every crowd worker a column",
+   "main_view": true,
+   "task": "Is this tweet about a company positive?",
+   "answer_type": "binary",
+   "scale": "2 levels: -1 / +1",
+   "rater_type": "crowd humans (MTurk)",
+   "source": "Zheng et al. 2017 truth-inference benchmark; src/fuse/crowd.py",
+   "binarisation": "+1 = positive",
+   "notes": [],
+   "size": {
+    "items": 1000,
+    "raters": 85,
+    "observed_ratings": 20000,
+    "pct_missing": 76.5,
+    "ratings_per_item": {
+     "mean": 20.0,
+     "min": 20.0,
+     "median": 20.0,
+     "max": 20.0
+    },
+    "items_per_rater": {
+     "mean": 235.0,
+     "min": 20.0,
+     "median": 60.0,
+     "max": 1000.0
+    }
+   },
+   "gold": {
+    "source": "comes with the benchmark",
+    "items_with_gold": 1000,
+    "prevalence_pct": 47.2
+   },
+   "ratings": {
+    "mean": 0.0041,
+    "sd": 1.0,
+    "distinct_values": 2,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "-1": 0.498,
+     "1": 0.502
+    },
+    "share_positive_after_binarisation": 0.502
+   },
+   "rater_quality": {
+    "headline_metric": "accuracy",
+    "min_items_per_rater": 10,
+    "raters_scored": 85,
+    "accuracy": {
+     "n": 85,
+     "mean": 79.4,
+     "sd": 17.4,
+     "min": 30.0,
+     "q25": 67.3,
+     "median": 85.0,
+     "q75": 93.2,
+     "max": 100.0
+    },
+    "auc": {
+     "n": 85,
+     "mean": 78.9,
+     "sd": 17.2,
+     "min": 29.9,
+     "q25": 67.5,
+     "median": 85.0,
+     "q75": 92.3,
+     "max": 100.0
+    },
+    "raters_auc_below_0.5": 6,
+    "best_rater": {
+     "name": "(crowd id withheld)",
+     "accuracy": 100.0,
+     "items": 20
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.293,
+    "pairs_total": 3570,
+    "pairs_eligible": 1581,
+    "pairs_used": 1581,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 53.2,
+     "min": 0.0,
+     "median": 0.0,
+     "max": 1000.0
+    },
+    "krippendorff_alpha": 0.149,
+    "alpha_metric": "nominal",
+    "mean_pairwise_pct_agreement": 63.0
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.0902,
+     "p90": 0.4,
+     "max": 1.0,
+     "share_pairs_above_0.2": 0.276,
+     "n_pairs": 1397
+    },
+    "within_class_spearman_mean": 0.101
+   },
+   "baselines": {
+    "majority_vote_accuracy": 93.3,
+    "majority_vote_ties_pct": 4.3,
+    "hard_items_pct": 4.5,
+    "majority_share_auc": 97.7,
+    "mean_z_score_auc": 97.7,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "d_product",
+   "dataset": "D_Product",
+   "view": "every crowd worker a column",
+   "main_view": true,
+   "task": "Do these two product descriptions refer to the same product?",
+   "answer_type": "binary",
+   "scale": "2 levels: -1 / +1",
+   "rater_type": "crowd humans (MTurk)",
+   "source": "Zheng et al. 2017 truth-inference benchmark; src/fuse/crowd.py",
+   "binarisation": "+1 = positive",
+   "notes": [],
+   "size": {
+    "items": 8315,
+    "raters": 176,
+    "observed_ratings": 24945,
+    "pct_missing": 98.3,
+    "ratings_per_item": {
+     "mean": 3.0,
+     "min": 3.0,
+     "median": 3.0,
+     "max": 3.0
+    },
+    "items_per_rater": {
+     "mean": 142.0,
+     "min": 16.0,
+     "median": 32.0,
+     "max": 2940.0
+    }
+   },
+   "gold": {
+    "source": "comes with the benchmark",
+    "items_with_gold": 8315,
+    "prevalence_pct": 12.2
+   },
+   "ratings": {
+    "mean": -0.59,
+    "sd": 0.807,
+    "distinct_values": 2,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "-1": 0.795,
+     "1": 0.205
+    },
+    "share_positive_after_binarisation": 0.205
+   },
+   "rater_quality": {
+    "headline_metric": "accuracy",
+    "min_items_per_rater": 10,
+    "raters_scored": 176,
+    "accuracy": {
+     "n": 176,
+     "mean": 78.6,
+     "sd": 25.9,
+     "min": 6.25,
+     "q25": 74.0,
+     "median": 91.3,
+     "q75": 95.0,
+     "max": 100.0
+    },
+    "auc": {
+     "n": 152,
+     "mean": 74.4,
+     "sd": 18.0,
+     "min": 33.3,
+     "q25": 58.0,
+     "median": 76.3,
+     "q75": 89.6,
+     "max": 100.0
+    },
+    "raters_auc_below_0.5": 8,
+    "best_rater": {
+     "name": "(crowd id withheld)",
+     "accuracy": 100.0,
+     "items": 32
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.353,
+    "pairs_total": 15400,
+    "pairs_eligible": 217,
+    "pairs_used": 217,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 1.62,
+     "min": 0.0,
+     "median": 0.0,
+     "max": 783.0
+    },
+    "krippendorff_alpha": 0.157,
+    "alpha_metric": "nominal",
+    "mean_pairwise_pct_agreement": 75.4
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.193,
+     "p90": 0.578,
+     "max": 1.0,
+     "share_pairs_above_0.2": 0.369,
+     "n_pairs": 130
+    },
+    "within_class_spearman_mean": 0.222
+   },
+   "baselines": {
+    "majority_vote_accuracy": 89.7,
+    "majority_vote_ties_pct": 0.0,
+    "hard_items_pct": 10.3,
+    "majority_share_auc": 84.8,
+    "mean_z_score_auc": 88.1,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "bluebird",
+   "dataset": "Bluebird",
+   "view": "every crowd worker a column",
+   "main_view": true,
+   "task": "Does this image show the bird species asked about (yes/no)?",
+   "answer_type": "binary",
+   "scale": "2 levels: -1 / +1",
+   "rater_type": "crowd humans (MTurk)",
+   "source": "Welinder et al. 2010 via Zheng et al. 2017; src/fuse/crowd.py",
+   "binarisation": "+1 = positive",
+   "notes": [],
+   "size": {
+    "items": 108,
+    "raters": 39,
+    "observed_ratings": 4212,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 39.0,
+     "min": 39.0,
+     "median": 39.0,
+     "max": 39.0
+    },
+    "items_per_rater": {
+     "mean": 108.0,
+     "min": 108.0,
+     "median": 108.0,
+     "max": 108.0
+    }
+   },
+   "gold": {
+    "source": "comes with the benchmark",
+    "items_with_gold": 108,
+    "prevalence_pct": 44.4
+   },
+   "ratings": {
+    "mean": -0.242,
+    "sd": 0.97,
+    "distinct_values": 2,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "-1": 0.621,
+     "1": 0.379
+    },
+    "share_positive_after_binarisation": 0.379
+   },
+   "rater_quality": {
+    "headline_metric": "accuracy",
+    "min_items_per_rater": 10,
+    "raters_scored": 39,
+    "accuracy": {
+     "n": 39,
+     "mean": 63.6,
+     "sd": 15.3,
+     "min": 32.4,
+     "q25": 53.7,
+     "median": 62.0,
+     "q75": 76.9,
+     "max": 88.9
+    },
+    "auc": {
+     "n": 39,
+     "mean": 62.4,
+     "sd": 15.2,
+     "min": 30.6,
+     "q25": 52.7,
+     "median": 58.5,
+     "q75": 74.4,
+     "max": 88.5
+    },
+    "raters_auc_below_0.5": 9,
+    "best_rater": {
+     "name": "(crowd id withheld)",
+     "accuracy": 88.9,
+     "items": 108
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.158,
+    "pairs_total": 741,
+    "pairs_eligible": 741,
+    "pairs_used": 741,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 108.0,
+     "min": 108.0,
+     "median": 108.0,
+     "max": 108.0
+    },
+    "krippendorff_alpha": 0.126,
+    "alpha_metric": "nominal",
+    "mean_pairwise_pct_agreement": 58.8
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.112,
+     "p90": 0.302,
+     "max": 0.567,
+     "share_pairs_above_0.2": 0.27,
+     "n_pairs": 741
+    },
+    "within_class_spearman_mean": 0.121
+   },
+   "baselines": {
+    "majority_vote_accuracy": 75.9,
+    "majority_vote_ties_pct": 0.0,
+    "hard_items_pct": 24.1,
+    "majority_share_auc": 87.4,
+    "mean_z_score_auc": 86.5,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "viper_ffdm",
+   "dataset": "VIPER digital (FFDM)",
+   "view": "recall decision per radiologist",
+   "main_view": true,
+   "task": "Should this screening mammogram be recalled (does the woman have cancer)?",
+   "answer_type": "binary",
+   "scale": "2 levels: 0 = no recall, 1 = recall",
+   "rater_type": "expert radiologists",
+   "source": "DIDSR/viperData; src/fuse/viper.py",
+   "binarisation": "recall = positive",
+   "notes": [
+    "Missing reads are not at random: which radiologists read a case predicts cancer (AUC about 0.94, results/VIPER.md).",
+    "The case set is enriched: about half the non-cancers were recalled at the original screening and radiologists recall many of them again, so recall accuracy against cancer is low (results/VIPER_RECALL.md)."
+   ],
+   "size": {
+    "items": 712,
+    "raters": 43,
+    "observed_ratings": 10183,
+    "pct_missing": 66.7,
+    "ratings_per_item": {
+     "mean": 14.3,
+     "min": 4.0,
+     "median": 15.0,
+     "max": 25.0
+    },
+    "items_per_rater": {
+     "mean": 237.0,
+     "min": 116.0,
+     "median": 173.0,
+     "max": 391.0
+    }
+   },
+   "gold": {
+    "source": "cancer status at 455-day follow-up",
+    "items_with_gold": 712,
+    "prevalence_pct": 16.2
+   },
+   "ratings": {
+    "mean": 0.528,
+    "sd": 0.499,
+    "distinct_values": 2,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "0": 0.472,
+     "1": 0.528
+    },
+    "share_positive_after_binarisation": 0.528
+   },
+   "rater_quality": {
+    "headline_metric": "accuracy",
+    "min_items_per_rater": 10,
+    "raters_scored": 43,
+    "accuracy": {
+     "n": 43,
+     "mean": 58.5,
+     "sd": 8.48,
+     "min": 35.3,
+     "q25": 52.8,
+     "median": 60.5,
+     "q75": 63.9,
+     "max": 74.6
+    },
+    "auc": {
+     "n": 43,
+     "mean": 61.4,
+     "sd": 5.02,
+     "min": 50.8,
+     "q25": 57.8,
+     "median": 61.5,
+     "q75": 65.2,
+     "max": 70.4
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "reader43",
+     "accuracy": 74.6,
+     "items": 173
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.338,
+    "pairs_total": 903,
+    "pairs_eligible": 799,
+    "pairs_used": 799,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 93.8,
+     "min": 0.0,
+     "median": 71.0,
+     "max": 391.0
+    },
+    "krippendorff_alpha": 0.333,
+    "alpha_metric": "nominal",
+    "mean_pairwise_pct_agreement": 67.8
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.31,
+     "p90": 0.462,
+     "max": 0.799,
+     "share_pairs_above_0.2": 0.82,
+     "n_pairs": 794
+    },
+    "within_class_spearman_mean": 0.321
+   },
+   "baselines": {
+    "majority_vote_accuracy": 58.3,
+    "majority_vote_ties_pct": 1.12,
+    "hard_items_pct": 41.2,
+    "majority_share_auc": 72.9,
+    "mean_z_score_auc": 70.1,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "viper_ffdm_score",
+   "dataset": "VIPER digital (FFDM)",
+   "view": "suspicion score per radiologist",
+   "main_view": false,
+   "task": "Should this screening mammogram be recalled (does the woman have cancer)?",
+   "answer_type": "continuous",
+   "scale": "0-201 suspicion score (0-100 no recall, 101-201 recall)",
+   "rater_type": "expert radiologists",
+   "source": "DIDSR/viperData; src/fuse/viper.py",
+   "binarisation": "score > 100 (= recall)",
+   "notes": [
+    "Missing reads are not at random: which radiologists read a case predicts cancer (AUC about 0.94, results/VIPER.md).",
+    "The case set is enriched: about half the non-cancers were recalled at the original screening and radiologists recall many of them again, so recall accuracy against cancer is low (results/VIPER_RECALL.md)."
+   ],
+   "size": {
+    "items": 712,
+    "raters": 43,
+    "observed_ratings": 10183,
+    "pct_missing": 66.7,
+    "ratings_per_item": {
+     "mean": 14.3,
+     "min": 4.0,
+     "median": 15.0,
+     "max": 25.0
+    },
+    "items_per_rater": {
+     "mean": 237.0,
+     "min": 116.0,
+     "median": 173.0,
+     "max": 391.0
+    }
+   },
+   "gold": {
+    "source": "cancer status at 455-day follow-up",
+    "items_with_gold": 712,
+    "prevalence_pct": 16.2
+   },
+   "ratings": {
+    "mean": 102.0,
+    "sd": 49.9,
+    "distinct_values": 202,
+    "same_scale_for_all_raters": true,
+    "quartiles": [
+     0.0,
+     60.0,
+     110.0,
+     141.0,
+     201.0
+    ],
+    "share_positive_after_binarisation": 0.528
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 43,
+    "accuracy": {
+     "n": 43,
+     "mean": 58.5,
+     "sd": 8.48,
+     "min": 35.3,
+     "q25": 52.8,
+     "median": 60.5,
+     "q75": 63.9,
+     "max": 74.6
+    },
+    "auc": {
+     "n": 43,
+     "mean": 68.3,
+     "sd": 5.3,
+     "min": 56.6,
+     "q25": 64.9,
+     "median": 68.4,
+     "q75": 72.1,
+     "max": 77.9
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "reader40",
+     "AUC": 77.9,
+     "items": 292
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.478,
+    "pairs_total": 903,
+    "pairs_eligible": 799,
+    "pairs_used": 799,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 93.8,
+     "min": 0.0,
+     "median": 71.0,
+     "max": 391.0
+    },
+    "krippendorff_alpha": 0.425,
+    "alpha_metric": "interval"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.438,
+     "p90": 0.583,
+     "max": 0.822,
+     "share_pairs_above_0.2": 0.972,
+     "n_pairs": 799
+    },
+    "within_class_spearman_mean": 0.448
+   },
+   "baselines": {
+    "majority_vote_accuracy": 58.3,
+    "majority_vote_ties_pct": 1.12,
+    "hard_items_pct": 41.2,
+    "majority_share_auc": 72.9,
+    "mean_z_score_auc": 73.2,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "viper_sfm",
+   "dataset": "VIPER film (SFM)",
+   "view": "recall decision per radiologist",
+   "main_view": true,
+   "task": "Should this screening mammogram be recalled (does the woman have cancer)?",
+   "answer_type": "binary",
+   "scale": "2 levels: 0 = no recall, 1 = recall",
+   "rater_type": "expert radiologists",
+   "source": "DIDSR/viperData; src/fuse/viper.py",
+   "binarisation": "recall = positive",
+   "notes": [
+    "Missing reads are not at random: which radiologists read a case predicts cancer (AUC about 0.94, results/VIPER.md).",
+    "The case set is enriched: about half the non-cancers were recalled at the original screening and radiologists recall many of them again, so recall accuracy against cancer is low (results/VIPER_RECALL.md)."
+   ],
+   "size": {
+    "items": 715,
+    "raters": 43,
+    "observed_ratings": 10199,
+    "pct_missing": 66.8,
+    "ratings_per_item": {
+     "mean": 14.3,
+     "min": 1.0,
+     "median": 15.0,
+     "max": 25.0
+    },
+    "items_per_rater": {
+     "mean": 237.0,
+     "min": 119.0,
+     "median": 173.0,
+     "max": 393.0
+    }
+   },
+   "gold": {
+    "source": "cancer status at 455-day follow-up",
+    "items_with_gold": 715,
+    "prevalence_pct": 16.1
+   },
+   "ratings": {
+    "mean": 0.542,
+    "sd": 0.498,
+    "distinct_values": 2,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "0": 0.458,
+     "1": 0.542
+    },
+    "share_positive_after_binarisation": 0.542
+   },
+   "rater_quality": {
+    "headline_metric": "accuracy",
+    "min_items_per_rater": 10,
+    "raters_scored": 43,
+    "accuracy": {
+     "n": 43,
+     "mean": 58.7,
+     "sd": 9.08,
+     "min": 30.6,
+     "q25": 56.7,
+     "median": 58.8,
+     "q75": 64.1,
+     "max": 74.3
+    },
+    "auc": {
+     "n": 43,
+     "mean": 62.3,
+     "sd": 4.85,
+     "min": 52.8,
+     "q25": 58.3,
+     "median": 62.1,
+     "q75": 66.9,
+     "max": 72.7
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "reader40",
+     "accuracy": 74.3,
+     "items": 292
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.329,
+    "pairs_total": 903,
+    "pairs_eligible": 799,
+    "pairs_used": 799,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 93.9,
+     "min": 0.0,
+     "median": 73.0,
+     "max": 393.0
+    },
+    "krippendorff_alpha": 0.311,
+    "alpha_metric": "nominal",
+    "mean_pairwise_pct_agreement": 67.5
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.288,
+     "p90": 0.437,
+     "max": 0.717,
+     "share_pairs_above_0.2": 0.778,
+     "n_pairs": 784
+    },
+    "within_class_spearman_mean": 0.297
+   },
+   "baselines": {
+    "majority_vote_accuracy": 58.1,
+    "majority_vote_ties_pct": 2.66,
+    "hard_items_pct": 40.6,
+    "majority_share_auc": 73.8,
+    "mean_z_score_auc": 71.1,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "viper_sfm_score",
+   "dataset": "VIPER film (SFM)",
+   "view": "suspicion score per radiologist",
+   "main_view": false,
+   "task": "Should this screening mammogram be recalled (does the woman have cancer)?",
+   "answer_type": "continuous",
+   "scale": "0-201 suspicion score (0-100 no recall, 101-201 recall)",
+   "rater_type": "expert radiologists",
+   "source": "DIDSR/viperData; src/fuse/viper.py",
+   "binarisation": "score > 100 (= recall)",
+   "notes": [
+    "Missing reads are not at random: which radiologists read a case predicts cancer (AUC about 0.94, results/VIPER.md).",
+    "The case set is enriched: about half the non-cancers were recalled at the original screening and radiologists recall many of them again, so recall accuracy against cancer is low (results/VIPER_RECALL.md)."
+   ],
+   "size": {
+    "items": 715,
+    "raters": 43,
+    "observed_ratings": 10199,
+    "pct_missing": 66.8,
+    "ratings_per_item": {
+     "mean": 14.3,
+     "min": 1.0,
+     "median": 15.0,
+     "max": 25.0
+    },
+    "items_per_rater": {
+     "mean": 237.0,
+     "min": 119.0,
+     "median": 173.0,
+     "max": 393.0
+    }
+   },
+   "gold": {
+    "source": "cancer status at 455-day follow-up",
+    "items_with_gold": 715,
+    "prevalence_pct": 16.1
+   },
+   "ratings": {
+    "mean": 107.0,
+    "sd": 47.5,
+    "distinct_values": 198,
+    "same_scale_for_all_raters": true,
+    "quartiles": [
+     2.0,
+     70.0,
+     111.0,
+     142.0,
+     201.0
+    ],
+    "share_positive_after_binarisation": 0.542
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 43,
+    "accuracy": {
+     "n": 43,
+     "mean": 58.7,
+     "sd": 9.08,
+     "min": 30.6,
+     "q25": 56.7,
+     "median": 58.8,
+     "q75": 64.1,
+     "max": 74.3
+    },
+    "auc": {
+     "n": 43,
+     "mean": 71.0,
+     "sd": 5.41,
+     "min": 58.4,
+     "q25": 67.6,
+     "median": 71.8,
+     "q75": 74.1,
+     "max": 80.4
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "reader40",
+     "AUC": 80.4,
+     "items": 292
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.479,
+    "pairs_total": 903,
+    "pairs_eligible": 799,
+    "pairs_used": 799,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 93.9,
+     "min": 0.0,
+     "median": 73.0,
+     "max": 393.0
+    },
+    "krippendorff_alpha": 0.411,
+    "alpha_metric": "interval"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.422,
+     "p90": 0.566,
+     "max": 0.841,
+     "share_pairs_above_0.2": 0.972,
+     "n_pairs": 799
+    },
+    "within_class_spearman_mean": 0.441
+   },
+   "baselines": {
+    "majority_vote_accuracy": 58.1,
+    "majority_vote_ties_pct": 2.66,
+    "hard_items_pct": 40.6,
+    "majority_share_auc": 73.8,
+    "mean_z_score_auc": 76.3,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "deepfake",
+   "dataset": "Deepfakes (Groh et al. 2022)",
+   "view": "every person a column",
+   "main_view": true,
+   "task": "Is this video a deepfake?",
+   "answer_type": "continuous",
+   "scale": "0-100 slider, confidence the video is a deepfake",
+   "rater_type": "crowd humans (Prolific)",
+   "source": "mattgroh/cognitive-science-detecting-deepfakes, replication/e1_prolific.csv; src/fuse/hard_crowds.py",
+   "binarisation": "per rater, above the rater's own median (as the experiments' majority vote)",
+   "notes": [
+    "Each person rated about 20 items, so rater pairs share few items: the pairwise statistics are computed only where a pair shares 20 or more."
+   ],
+   "size": {
+    "items": 54,
+    "raters": 304,
+    "observed_ratings": 6086,
+    "pct_missing": 62.9,
+    "ratings_per_item": {
+     "mean": 113.0,
+     "min": 88.0,
+     "median": 114.0,
+     "max": 148.0
+    },
+    "items_per_rater": {
+     "mean": 20.0,
+     "min": 19.0,
+     "median": 20.0,
+     "max": 24.0
+    }
+   },
+   "gold": {
+    "source": "known by construction (the video is fake)",
+    "items_with_gold": 54,
+    "prevalence_pct": 50.0
+   },
+   "ratings": {
+    "mean": 44.7,
+    "sd": 38.0,
+    "distinct_values": 101,
+    "same_scale_for_all_raters": true,
+    "quartiles": [
+     0.0,
+     6.0,
+     39.0,
+     83.0,
+     100.0
+    ],
+    "share_positive_after_binarisation": 0.469
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 304,
+    "accuracy": {
+     "n": 304,
+     "mean": 62.9,
+     "sd": 12.8,
+     "min": 25.0,
+     "q25": 55.0,
+     "median": 65.0,
+     "q75": 70.0,
+     "max": 90.0
+    },
+    "auc": {
+     "n": 304,
+     "mean": 66.5,
+     "sd": 14.8,
+     "min": 24.0,
+     "q25": 56.9,
+     "median": 67.6,
+     "q75": 75.9,
+     "max": 98.0
+    },
+    "raters_auc_below_0.5": 38,
+    "best_rater": {
+     "name": "(crowd id withheld)",
+     "AUC": 98.0,
+     "items": 20
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": null,
+    "pairs_total": 46056,
+    "pairs_eligible": 0,
+    "pairs_used": 0,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 7.46,
+     "min": 1.0,
+     "median": 7.0,
+     "max": 14.0
+    },
+    "krippendorff_alpha": 0.201,
+    "alpha_metric": "interval"
+   },
+   "shared_errors": {
+    "cond_error_corr": null,
+    "within_class_spearman_mean": null
+   },
+   "baselines": {
+    "majority_vote_accuracy": 87.0,
+    "majority_vote_ties_pct": 0.0,
+    "hard_items_pct": 13.0,
+    "majority_share_auc": 90.6,
+    "mean_z_score_auc": 89.2,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "deepfake_groups",
+   "dataset": "Deepfakes (Groh et al. 2022)",
+   "view": "demographic groups as columns (mean score of the group's members), as in the experiments",
+   "main_view": false,
+   "task": "Is this video a deepfake?",
+   "answer_type": "continuous",
+   "scale": "0-100 slider, confidence the video is a deepfake",
+   "rater_type": "crowd humans (Prolific), averaged per demographic group",
+   "source": "mattgroh/cognitive-science-detecting-deepfakes, replication/e1_prolific.csv; src/fuse/hard_crowds.py",
+   "binarisation": "per group column, above its own median",
+   "notes": [],
+   "size": {
+    "items": 54,
+    "raters": 12,
+    "observed_ratings": 648,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 12.0,
+     "min": 12.0,
+     "median": 12.0,
+     "max": 12.0
+    },
+    "items_per_rater": {
+     "mean": 54.0,
+     "min": 54.0,
+     "median": 54.0,
+     "max": 54.0
+    }
+   },
+   "gold": {
+    "source": "known by construction (the video is fake)",
+    "items_with_gold": 54,
+    "prevalence_pct": 50.0
+   },
+   "ratings": {
+    "mean": 45.4,
+    "sd": 23.8,
+    "distinct_values": 560,
+    "same_scale_for_all_raters": true,
+    "quartiles": [
+     0.0,
+     26.8,
+     41.7,
+     61.6,
+     100.0
+    ],
+    "share_positive_after_binarisation": 0.5
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 12,
+    "accuracy": {
+     "n": 12,
+     "mean": 75.9,
+     "sd": 6.22,
+     "min": 63.0,
+     "q25": 73.1,
+     "median": 77.8,
+     "q75": 81.5,
+     "max": 81.5
+    },
+    "auc": {
+     "n": 12,
+     "mean": 84.3,
+     "sd": 5.8,
+     "min": 75.0,
+     "q25": 79.3,
+     "median": 85.9,
+     "q75": 89.1,
+     "max": 91.5
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "Female|<30|White",
+     "AUC": 91.5,
+     "items": 54
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.645,
+    "pairs_total": 66,
+    "pairs_eligible": 66,
+    "pairs_used": 66,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 54.0,
+     "min": 54.0,
+     "median": 54.0,
+     "max": 54.0
+    },
+    "krippendorff_alpha": 0.646,
+    "alpha_metric": "interval"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.537,
+     "p90": 0.658,
+     "max": 0.75,
+     "share_pairs_above_0.2": 1.0,
+     "n_pairs": 66
+    },
+    "within_class_spearman_mean": 0.453
+   },
+   "baselines": {
+    "majority_vote_accuracy": 86.1,
+    "majority_vote_ties_pct": 1.85,
+    "hard_items_pct": 13.0,
+    "majority_share_auc": 90.8,
+    "mean_z_score_auc": 91.4,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "factcheck",
+   "dataset": "Fact-checking (Allen et al. 2021)",
+   "view": "every person a column",
+   "main_view": true,
+   "task": "Is this news article false or misleading?",
+   "answer_type": "continuous",
+   "scale": "8 minus the mean of 7 ratings on 1-7 (higher = rated less accurate), range 1-7",
+   "rater_type": "crowd humans (MTurk laypeople)",
+   "source": "osf.io/hts3w RepAB.csv; src/fuse/hard_crowds.py",
+   "binarisation": "per rater, above the rater's own median (as the experiments' majority vote)",
+   "notes": [
+    "Each person rated about 20 items, so rater pairs share few items: the pairwise statistics are computed only where a pair shares 20 or more."
+   ],
+   "size": {
+    "items": 189,
+    "raters": 1128,
+    "observed_ratings": 18855,
+    "pct_missing": 91.2,
+    "ratings_per_item": {
+     "mean": 99.8,
+     "min": 79.0,
+     "median": 98.0,
+     "max": 132.0
+    },
+    "items_per_rater": {
+     "mean": 16.7,
+     "min": 11.0,
+     "median": 17.0,
+     "max": 20.0
+    }
+   },
+   "gold": {
+    "source": "modal verdict of 3 professional fact-checkers (False or Misleading = positive)",
+    "items_with_gold": 189,
+    "prevalence_pct": 43.4
+   },
+   "ratings": {
+    "mean": 3.6,
+    "sd": 1.75,
+    "distinct_values": 43,
+    "same_scale_for_all_raters": true,
+    "quartiles": [
+     1.0,
+     2.14,
+     3.29,
+     4.86,
+     7.0
+    ],
+    "share_positive_after_binarisation": 0.437
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 1128,
+    "accuracy": {
+     "n": 1128,
+     "mean": 61.3,
+     "sd": 14.2,
+     "min": 20.0,
+     "q25": 52.6,
+     "median": 61.5,
+     "q75": 71.4,
+     "max": 100.0
+    },
+    "auc": {
+     "n": 1128,
+     "mean": 64.3,
+     "sd": 18.5,
+     "min": 6.82,
+     "q25": 51.4,
+     "median": 65.9,
+     "q75": 78.5,
+     "max": 100.0
+    },
+    "raters_auc_below_0.5": 251,
+    "best_rater": {
+     "name": "(crowd id withheld)",
+     "AUC": 100.0,
+     "items": 15
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": null,
+    "pairs_total": 635628,
+    "pairs_eligible": 0,
+    "pairs_used": 0,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 1.48,
+     "min": 0.0,
+     "median": 1.0,
+     "max": 16.0
+    },
+    "krippendorff_alpha": 0.142,
+    "alpha_metric": "interval"
+   },
+   "shared_errors": {
+    "cond_error_corr": null,
+    "within_class_spearman_mean": null
+   },
+   "baselines": {
+    "majority_vote_accuracy": 78.6,
+    "majority_vote_ties_pct": 1.59,
+    "hard_items_pct": 20.6,
+    "majority_share_auc": 89.3,
+    "mean_z_score_auc": 88.5,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "factcheck_groups",
+   "dataset": "Fact-checking (Allen et al. 2021)",
+   "view": "demographic groups as columns (mean score of the group's members), as in the experiments",
+   "main_view": false,
+   "task": "Is this news article false or misleading?",
+   "answer_type": "continuous",
+   "scale": "8 minus the mean of 7 ratings on 1-7 (higher = rated less accurate), range 1-7",
+   "rater_type": "crowd humans (MTurk laypeople), averaged per demographic group",
+   "source": "osf.io/hts3w RepAB.csv; src/fuse/hard_crowds.py",
+   "binarisation": "per group column, above its own median",
+   "notes": [],
+   "size": {
+    "items": 189,
+    "raters": 10,
+    "observed_ratings": 1890,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 10.0,
+     "min": 10.0,
+     "median": 10.0,
+     "max": 10.0
+    },
+    "items_per_rater": {
+     "mean": 189.0,
+     "min": 189.0,
+     "median": 189.0,
+     "max": 189.0
+    }
+   },
+   "gold": {
+    "source": "modal verdict of 3 professional fact-checkers (False or Misleading = positive)",
+    "items_with_gold": 189,
+    "prevalence_pct": 43.4
+   },
+   "ratings": {
+    "mean": 3.67,
+    "sd": 1.13,
+    "distinct_values": 1140,
+    "same_scale_for_all_raters": true,
+    "quartiles": [
+     1.14,
+     2.74,
+     3.59,
+     4.47,
+     7.0
+    ],
+    "share_positive_after_binarisation": 0.496
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 10,
+    "accuracy": {
+     "n": 10,
+     "mean": 71.9,
+     "sd": 8.12,
+     "min": 56.1,
+     "q25": 66.4,
+     "median": 76.7,
+     "q75": 77.5,
+     "max": 79.4
+    },
+    "auc": {
+     "n": 10,
+     "mean": 79.3,
+     "sd": 9.12,
+     "min": 61.5,
+     "q25": 73.6,
+     "median": 84.9,
+     "q75": 86.0,
+     "max": 86.4
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "1|1.0",
+     "AUC": 86.4,
+     "items": 189
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.478,
+    "pairs_total": 45,
+    "pairs_eligible": 45,
+    "pairs_used": 45,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 189.0,
+     "min": 189.0,
+     "median": 189.0,
+     "max": 189.0
+    },
+    "krippendorff_alpha": 0.381,
+    "alpha_metric": "interval"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.339,
+     "p90": 0.594,
+     "max": 0.653,
+     "share_pairs_above_0.2": 0.711,
+     "n_pairs": 45
+    },
+    "within_class_spearman_mean": 0.331
+   },
+   "baselines": {
+    "majority_vote_accuracy": 80.4,
+    "majority_vote_ties_pct": 9.52,
+    "hard_items_pct": 14.8,
+    "majority_share_auc": 89.9,
+    "mean_z_score_auc": 91.2,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "summeval",
+   "dataset": "SummEval (coherence)",
+   "view": "6 LLM judges as columns",
+   "main_view": true,
+   "task": "How coherent is this news summary?",
+   "answer_type": "ordinal",
+   "scale": "LLM ratings on 1-5",
+   "rater_type": "LLMs (GPT-4o, GPT-4o-mini, Gemini Pro and Flash, Llama 3.1, Mistral)",
+   "source": "AltTest release (nitaytech/AltTest, data/summeval)",
+   "binarisation": "per LLM, above its own median (as the majority vote in dataset_first_look/look.py)",
+   "notes": [
+    "SummEval also has consistency, fluency and relevance; only coherence is carded here."
+   ],
+   "size": {
+    "items": 1600,
+    "raters": 6,
+    "observed_ratings": 9600,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 6.0,
+     "min": 6.0,
+     "median": 6.0,
+     "max": 6.0
+    },
+    "items_per_rater": {
+     "mean": 1600.0,
+     "min": 1600.0,
+     "median": 1600.0,
+     "max": 1600.0
+    }
+   },
+   "gold": {
+    "source": "mean of 3 expert ratings >= 4",
+    "items_with_gold": 1600,
+    "prevalence_pct": 42.4
+   },
+   "ratings": {
+    "mean": 3.2,
+    "sd": 0.977,
+    "distinct_values": 5,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "1": 0.0197,
+     "2": 0.245,
+     "3": 0.346,
+     "4": 0.296,
+     "5": 0.0938
+    },
+    "share_positive_after_binarisation": 0.3
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 6,
+    "accuracy": {
+     "n": 6,
+     "mean": 65.7,
+     "sd": 4.85,
+     "min": 59.3,
+     "q25": 62.0,
+     "median": 65.9,
+     "q75": 69.7,
+     "max": 71.2
+    },
+    "auc": {
+     "n": 6,
+     "mean": 69.0,
+     "sd": 5.5,
+     "min": 58.5,
+     "q25": 69.0,
+     "median": 70.4,
+     "q75": 71.4,
+     "max": 74.5
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "gpt-4o",
+     "AUC": 74.5,
+     "items": 1600
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.454,
+    "pairs_total": 15,
+    "pairs_eligible": 15,
+    "pairs_used": 15,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 1600.0,
+     "min": 1600.0,
+     "median": 1600.0,
+     "max": 1600.0
+    },
+    "krippendorff_alpha": 0.216,
+    "alpha_metric": "ordinal",
+    "mean_pairwise_pct_agreement": 35.2
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.388,
+     "p90": 0.622,
+     "max": 0.733,
+     "share_pairs_above_0.2": 0.8,
+     "n_pairs": 15
+    },
+    "within_class_spearman_mean": 0.375
+   },
+   "baselines": {
+    "majority_vote_accuracy": 69.6,
+    "majority_vote_ties_pct": 13.1,
+    "hard_items_pct": 23.8,
+    "majority_share_auc": 76.2,
+    "mean_z_score_auc": 78.1,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "llmjudge",
+   "dataset": "LLMJudge",
+   "view": "33 LLM judge systems as columns",
+   "main_view": true,
+   "task": "Is this passage relevant to this search query?",
+   "answer_type": "ordinal",
+   "scale": "relevance grade 0-3",
+   "rater_type": "LLM systems (33 submissions from 7 teams)",
+   "source": "llm4eval/LLMJudge-benchmark",
+   "binarisation": "grade >= 2 (as the gold label and the experiments' majority vote)",
+   "notes": [
+    "4,423 query-passage pairs from 25 queries; items of one query are not independent."
+   ],
+   "size": {
+    "items": 4423,
+    "raters": 33,
+    "observed_ratings": 145959,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 33.0,
+     "min": 33.0,
+     "median": 33.0,
+     "max": 33.0
+    },
+    "items_per_rater": {
+     "mean": 4420.0,
+     "min": 4420.0,
+     "median": 4420.0,
+     "max": 4420.0
+    }
+   },
+   "gold": {
+    "source": "NIST assessor grade >= 2",
+    "items_with_gold": 4423,
+    "prevalence_pct": 26.8
+   },
+   "ratings": {
+    "mean": 0.869,
+    "sd": 0.993,
+    "distinct_values": 6,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "0": 0.488,
+     "1": 0.232,
+     "2": 0.201,
+     "3": 0.0783,
+     "5": 1.37e-05,
+     "10": 6.85e-06
+    },
+    "share_positive_after_binarisation": 0.279
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 33,
+    "accuracy": {
+     "n": 33,
+     "mean": 72.6,
+     "sd": 4.71,
+     "min": 59.3,
+     "q25": 71.4,
+     "median": 73.0,
+     "q75": 76.8,
+     "max": 78.5
+    },
+    "auc": {
+     "n": 33,
+     "mean": 71.7,
+     "sd": 4.39,
+     "min": 59.1,
+     "q25": 71.2,
+     "median": 72.1,
+     "q75": 75.1,
+     "max": 77.0
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "willia-umbrela1",
+     "AUC": 77.0,
+     "items": 4423
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.598,
+    "pairs_total": 528,
+    "pairs_eligible": 528,
+    "pairs_used": 528,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 4420.0,
+     "min": 4420.0,
+     "median": 4420.0,
+     "max": 4420.0
+    },
+    "krippendorff_alpha": 0.535,
+    "alpha_metric": "ordinal",
+    "mean_pairwise_pct_agreement": 54.2
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.525,
+     "p90": 0.754,
+     "max": 0.999,
+     "share_pairs_above_0.2": 0.941,
+     "n_pairs": 528
+    },
+    "within_class_spearman_mean": 0.513
+   },
+   "baselines": {
+    "majority_vote_accuracy": 76.5,
+    "majority_vote_ties_pct": 0.0,
+    "hard_items_pct": 23.5,
+    "majority_share_auc": 80.1,
+    "mean_z_score_auc": 80.4,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "tornberg",
+   "dataset": "Törnberg",
+   "view": "6 human columns (4 dense MTurk workers + 2 slot columns)",
+   "main_view": true,
+   "task": "Is the senator who wrote this tweet a Democrat or a Republican?",
+   "answer_type": "binary",
+   "scale": "1 = Democrat, 0 = Republican (a worker's repeated answers averaged, so a few 0.5)",
+   "rater_type": "crowd humans (MTurk)",
+   "source": "cssmodels/llm Data/mturk/MTURK.csv; construction of experiments/2026-12/tornberg_check/run.py",
+   "binarisation": "above 1/2 = Democrat; exactly 1/2 counted as no answer",
+   "notes": [
+    "The 2 slot columns are not people: for each tweet they hold 2 of its other workers in random order (seed 1), as in the experiments."
+   ],
+   "size": {
+    "items": 493,
+    "raters": 6,
+    "observed_ratings": 2958,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 6.0,
+     "min": 6.0,
+     "median": 6.0,
+     "max": 6.0
+    },
+    "items_per_rater": {
+     "mean": 493.0,
+     "min": 493.0,
+     "median": 493.0,
+     "max": 493.0
+    }
+   },
+   "gold": {
+    "source": "the senator's real party (Democrat = positive)",
+    "items_with_gold": 493,
+    "prevalence_pct": 49.7
+   },
+   "ratings": {
+    "mean": 0.579,
+    "sd": 0.483,
+    "distinct_values": 3,
+    "same_scale_for_all_raters": true,
+    "share_of_each_level": {
+     "0": 0.4,
+     "0.5": 0.0419,
+     "1": 0.558
+    },
+    "share_positive_after_binarisation": 0.583
+   },
+   "rater_quality": {
+    "headline_metric": "accuracy",
+    "min_items_per_rater": 10,
+    "raters_scored": 6,
+    "accuracy": {
+     "n": 6,
+     "mean": 82.2,
+     "sd": 5.85,
+     "min": 73.6,
+     "q25": 78.4,
+     "median": 84.2,
+     "q75": 85.8,
+     "max": 88.8
+    },
+    "auc": {
+     "n": 6,
+     "mean": 82.3,
+     "sd": 5.85,
+     "min": 73.6,
+     "q25": 78.5,
+     "median": 84.4,
+     "q75": 85.9,
+     "max": 88.8
+    },
+    "raters_auc_below_0.5": 0,
+    "best_rater": {
+     "name": "dense4",
+     "accuracy": 88.8,
+     "items": 493
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.646,
+    "pairs_total": 15,
+    "pairs_eligible": 15,
+    "pairs_used": 15,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 493.0,
+     "min": 493.0,
+     "median": 493.0,
+     "max": 493.0
+    },
+    "krippendorff_alpha": 0.642,
+    "alpha_metric": "ordinal",
+    "mean_pairwise_pct_agreement": 77.4
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.424,
+     "p90": 0.564,
+     "max": 0.597,
+     "share_pairs_above_0.2": 1.0,
+     "n_pairs": 15
+    },
+    "within_class_spearman_mean": 0.403
+   },
+   "baselines": {
+    "majority_vote_accuracy": 85.1,
+    "majority_vote_ties_pct": 2.64,
+    "hard_items_pct": 13.6,
+    "majority_share_auc": 91.8,
+    "mean_z_score_auc": 93.0,
+    "items_without_a_binarised_rating": 0
+   }
+  },
+  {
+   "key": "tornberg_llm",
+   "dataset": "Törnberg",
+   "view": "16 local LLM columns we added (8 models x 2 prompts)",
+   "main_view": false,
+   "task": "Is the senator who wrote this tweet a Democrat or a Republican?",
+   "answer_type": "continuous",
+   "scale": "log P(yes) - log P(no) that the author is a Democrat (dem prompt) or not a Republican (rep prompt)",
+   "rater_type": "LLMs (0.5B-12B, local)",
+   "source": "experiments/2026-12/tornberg_check/llm_scores/*.csv",
+   "binarisation": "score > 0 = Democrat",
+   "notes": [],
+   "size": {
+    "items": 493,
+    "raters": 16,
+    "observed_ratings": 7888,
+    "pct_missing": 0.0,
+    "ratings_per_item": {
+     "mean": 16.0,
+     "min": 16.0,
+     "median": 16.0,
+     "max": 16.0
+    },
+    "items_per_rater": {
+     "mean": 493.0,
+     "min": 493.0,
+     "median": 493.0,
+     "max": 493.0
+    }
+   },
+   "gold": {
+    "source": "the senator's real party (Democrat = positive)",
+    "items_with_gold": 493,
+    "prevalence_pct": 49.7
+   },
+   "ratings": {
+    "mean": 0.704,
+    "sd": 8.4,
+    "distinct_values": 4004,
+    "same_scale_for_all_raters": true,
+    "quartiles": [
+     -25.0,
+     -3.86,
+     0.25,
+     5.14,
+     27.6
+    ],
+    "share_positive_after_binarisation": 0.515
+   },
+   "rater_quality": {
+    "headline_metric": "AUC",
+    "min_items_per_rater": 10,
+    "raters_scored": 16,
+    "accuracy": {
+     "n": 16,
+     "mean": 62.7,
+     "sd": 14.5,
+     "min": 41.4,
+     "q25": 50.1,
+     "median": 61.6,
+     "q75": 75.6,
+     "max": 84.2
+    },
+    "auc": {
+     "n": 16,
+     "mean": 66.7,
+     "sd": 21.9,
+     "min": 35.8,
+     "q25": 49.1,
+     "median": 68.7,
+     "q75": 87.5,
+     "max": 93.6
+    },
+    "raters_auc_below_0.5": 4,
+    "best_rater": {
+     "name": "gemma-3-12b-it-qat-4bit_rep",
+     "AUC": 93.6,
+     "items": 493
+    }
+   },
+   "agreement": {
+    "mean_pairwise_spearman": 0.162,
+    "pairs_total": 120,
+    "pairs_eligible": 120,
+    "pairs_used": 120,
+    "pairs_subsampled": false,
+    "shared_items_per_pair": {
+     "mean": 493.0,
+     "min": 493.0,
+     "median": 493.0,
+     "max": 493.0
+    },
+    "krippendorff_alpha": 0.166,
+    "alpha_metric": "interval"
+   },
+   "shared_errors": {
+    "cond_error_corr": {
+     "mean": 0.148,
+     "p90": 0.549,
+     "max": 0.687,
+     "share_pairs_above_0.2": 0.383,
+     "n_pairs": 120
+    },
+    "within_class_spearman_mean": 0.14
+   },
+   "baselines": {
+    "majority_vote_accuracy": 82.2,
+    "majority_vote_ties_pct": 13.8,
+    "hard_items_pct": 11.0,
+    "majority_share_auc": 90.4,
+    "mean_z_score_auc": 86.4,
+    "items_without_a_binarised_rating": 0
+   }
+  }
+ ]
+}
