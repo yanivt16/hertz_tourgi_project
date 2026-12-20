@@ -1,0 +1,438 @@
+{
+ "panels": 36,
+ "datasets": 10,
+ "methods": [
+  "Majority vote",
+  "Mean z-score",
+  "Dawid-Skene",
+  "Detector + D&S",
+  "Jaffe + D&S",
+  "Order-free FUSE"
+ ],
+ "criteria_auc": {
+  "Majority vote": {
+   "mean": 2.81,
+   "worst": 14.25,
+   "within1_pct": 25.0,
+   "within2_pct": 61.11,
+   "mean_4_worst": 9.76,
+   "ds_mean": 2.26,
+   "ds_worst": 3.67
+  },
+  "Mean z-score": {
+   "mean": 2.61,
+   "worst": 16.39,
+   "within1_pct": 50.0,
+   "within2_pct": 66.67,
+   "mean_4_worst": 11.99,
+   "ds_mean": 1.79,
+   "ds_worst": 3.3
+  },
+  "Dawid-Skene": {
+   "mean": 1.44,
+   "worst": 8.74,
+   "within1_pct": 63.89,
+   "within2_pct": 80.56,
+   "mean_4_worst": 6.81,
+   "ds_mean": 1.52,
+   "ds_worst": 2.45
+  },
+  "Detector + D&S": {
+   "mean": 1.76,
+   "worst": 31.05,
+   "within1_pct": 66.67,
+   "within2_pct": 83.33,
+   "mean_4_worst": 10.64,
+   "ds_mean": 1.3,
+   "ds_worst": 5.01
+  },
+  "Jaffe + D&S": {
+   "mean": 1.46,
+   "worst": 10.08,
+   "within1_pct": 61.11,
+   "within2_pct": 75.0,
+   "mean_4_worst": 7.41,
+   "ds_mean": 1.51,
+   "ds_worst": 2.96
+  },
+  "Order-free FUSE": {
+   "mean": 0.8,
+   "worst": 5.11,
+   "within1_pct": 77.78,
+   "within2_pct": 91.67,
+   "mean_4_worst": 3.99,
+   "ds_mean": 0.58,
+   "ds_worst": 1.23
+  }
+ },
+ "leave_one_out": {
+  "mean": {
+   "OF-FUSE": 10
+  },
+  "worst": {
+   "OF-FUSE": 9,
+   "Det+D&S": 1
+  },
+  "within2": {
+   "OF-FUSE": 10
+  }
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "smallest_mean_pct": {
+   "Majority vote": 0.0,
+   "Mean z-score": 8.6,
+   "Dawid-Skene": 7.5,
+   "Detector + D&S": 3.2,
+   "Jaffe + D&S": 1.7,
+   "Order-free FUSE": 79.0
+  },
+  "smallest_worst_pct": {
+   "Majority vote": 0.0,
+   "Mean z-score": 9.4,
+   "Dawid-Skene": 5.6,
+   "Detector + D&S": 16.1,
+   "Jaffe + D&S": 6.3,
+   "Order-free FUSE": 62.5
+  },
+  "most_within2_pct": {
+   "Majority vote": 1.7,
+   "Mean z-score": 12.7,
+   "Dawid-Skene": 8.0,
+   "Detector + D&S": 8.6,
+   "Jaffe + D&S": 2.9,
+   "Order-free FUSE": 66.1
+  },
+  "ds_minus_fuse_mean_gap": {
+   "mean": 0.73,
+   "lo": -0.18,
+   "hi": 2.03
+  }
+ },
+ "criteria_accuracy": {
+  "Majority vote": {
+   "mean": 4.58,
+   "worst": 17.2,
+   "within1_pct": 25.0,
+   "within2_pct": 38.89,
+   "mean_4_worst": 13.96,
+   "ds_mean": 4.28,
+   "ds_worst": 6.8
+  },
+  "Dawid-Skene": {
+   "mean": 2.47,
+   "worst": 15.05,
+   "within1_pct": 52.78,
+   "within2_pct": 63.89,
+   "mean_4_worst": 10.72,
+   "ds_mean": 2.96,
+   "ds_worst": 4.98
+  },
+  "Detector + D&S": {
+   "mean": 2.98,
+   "worst": 26.72,
+   "within1_pct": 38.89,
+   "within2_pct": 61.11,
+   "mean_4_worst": 13.79,
+   "ds_mean": 2.75,
+   "ds_worst": 6.64
+  },
+  "Jaffe + D&S": {
+   "mean": 2.79,
+   "worst": 19.36,
+   "within1_pct": 50.0,
+   "within2_pct": 61.11,
+   "mean_4_worst": 12.69,
+   "ds_mean": 3.4,
+   "ds_worst": 6.27
+  },
+  "Order-free FUSE": {
+   "mean": 3.03,
+   "worst": 25.15,
+   "within1_pct": 33.33,
+   "within2_pct": 50.0,
+   "mean_4_worst": 12.16,
+   "ds_mean": 3.2,
+   "ds_worst": 6.41
+  }
+ },
+ "accuracy_panels": 36,
+ "regimes": [
+  {
+   "kind": "needs no labels",
+   "regime": "humans and LLMs in one panel",
+   "n": 19,
+   "mean": {
+    "Majority vote": 3.49,
+    "Mean z-score": 3.56,
+    "Dawid-Skene": 1.96,
+    "Detector + D&S": 2.26,
+    "Jaffe + D&S": 2.14,
+    "Order-free FUSE": 0.95
+   },
+   "worst": {
+    "Majority vote": 14.25,
+    "Mean z-score": 16.39,
+    "Dawid-Skene": 8.74,
+    "Detector + D&S": 31.05,
+    "Jaffe + D&S": 10.08,
+    "Order-free FUSE": 5.11
+   },
+   "best_mean": "Order-free FUSE",
+   "best_worst": "Order-free FUSE"
+  },
+  {
+   "kind": "needs no labels",
+   "regime": "humans only (or groups)",
+   "n": 13,
+   "mean": {
+    "Majority vote": 1.77,
+    "Mean z-score": 1.4,
+    "Dawid-Skene": 0.89,
+    "Detector + D&S": 1.33,
+    "Jaffe + D&S": 0.76,
+    "Order-free FUSE": 0.75
+   },
+   "worst": {
+    "Majority vote": 7.22,
+    "Mean z-score": 8.2,
+    "Dawid-Skene": 2.13,
+    "Detector + D&S": 3.45,
+    "Jaffe + D&S": 2.06,
+    "Order-free FUSE": 4.31
+   },
+   "best_mean": "Order-free FUSE",
+   "best_worst": "Jaffe + D&S"
+  },
+  {
+   "kind": "needs no labels",
+   "regime": "LLMs only",
+   "n": 4,
+   "mean": {
+    "Majority vote": 2.94,
+    "Mean z-score": 2.05,
+    "Dawid-Skene": 0.77,
+    "Detector + D&S": 0.83,
+    "Jaffe + D&S": 0.52,
+    "Order-free FUSE": 0.25
+   },
+   "worst": {
+    "Majority vote": 6.92,
+    "Mean z-score": 7.24,
+    "Dawid-Skene": 1.9,
+    "Detector + D&S": 1.33,
+    "Jaffe + D&S": 1.47,
+    "Order-free FUSE": 0.56
+   },
+   "best_mean": "Order-free FUSE",
+   "best_worst": "Order-free FUSE"
+  },
+  {
+   "kind": "needs no labels",
+   "regime": "10 raters or fewer",
+   "n": 10,
+   "mean": {
+    "Majority vote": 2.0,
+    "Mean z-score": 0.52,
+    "Dawid-Skene": 2.04,
+    "Detector + D&S": 0.89,
+    "Jaffe + D&S": 2.42,
+    "Order-free FUSE": 1.35
+   },
+   "worst": {
+    "Majority vote": 4.5,
+    "Mean z-score": 1.54,
+    "Dawid-Skene": 8.74,
+    "Detector + D&S": 3.12,
+    "Jaffe + D&S": 10.08,
+    "Order-free FUSE": 5.11
+   },
+   "best_mean": "Mean z-score",
+   "best_worst": "Mean z-score"
+  },
+  {
+   "kind": "needs no labels",
+   "regime": "more than 10 raters",
+   "n": 26,
+   "mean": {
+    "Majority vote": 3.12,
+    "Mean z-score": 3.42,
+    "Dawid-Skene": 1.22,
+    "Detector + D&S": 2.1,
+    "Jaffe + D&S": 1.09,
+    "Order-free FUSE": 0.59
+   },
+   "worst": {
+    "Majority vote": 14.25,
+    "Mean z-score": 16.39,
+    "Dawid-Skene": 6.12,
+    "Detector + D&S": 31.05,
+    "Jaffe + D&S": 7.21,
+    "Order-free FUSE": 4.31
+   },
+   "best_mean": "Order-free FUSE",
+   "best_worst": "Order-free FUSE"
+  },
+  {
+   "kind": "needs labels",
+   "regime": "error correlation below 0.2",
+   "n": 19,
+   "mean": {
+    "Majority vote": 3.85,
+    "Mean z-score": 4.17,
+    "Dawid-Skene": 1.13,
+    "Detector + D&S": 2.34,
+    "Jaffe + D&S": 1.41,
+    "Order-free FUSE": 0.74
+   },
+   "worst": {
+    "Majority vote": 14.25,
+    "Mean z-score": 16.39,
+    "Dawid-Skene": 8.74,
+    "Detector + D&S": 31.05,
+    "Jaffe + D&S": 10.08,
+    "Order-free FUSE": 5.11
+   },
+   "best_mean": "Order-free FUSE",
+   "best_worst": "Order-free FUSE"
+  },
+  {
+   "kind": "needs labels",
+   "regime": "error correlation 0.2 or more",
+   "n": 17,
+   "mean": {
+    "Majority vote": 1.64,
+    "Mean z-score": 0.87,
+    "Dawid-Skene": 1.79,
+    "Detector + D&S": 1.12,
+    "Jaffe + D&S": 1.52,
+    "Order-free FUSE": 0.86
+   },
+   "worst": {
+    "Majority vote": 4.5,
+    "Mean z-score": 3.01,
+    "Dawid-Skene": 6.76,
+    "Detector + D&S": 4.94,
+    "Jaffe + D&S": 8.22,
+    "Order-free FUSE": 4.87
+   },
+   "best_mean": "Order-free FUSE",
+   "best_worst": "Mean z-score"
+  },
+  {
+   "kind": "needs labels",
+   "regime": "quality spread 10 or more",
+   "n": 9,
+   "mean": {
+    "Majority vote": 6.84,
+    "Mean z-score": 7.91,
+    "Dawid-Skene": 0.2,
+    "Detector + D&S": 3.97,
+    "Jaffe + D&S": 0.98,
+    "Order-free FUSE": 0.7
+   },
+   "worst": {
+    "Majority vote": 14.25,
+    "Mean z-score": 16.39,
+    "Dawid-Skene": 1.42,
+    "Detector + D&S": 31.05,
+    "Jaffe + D&S": 7.21,
+    "Order-free FUSE": 1.54
+   },
+   "best_mean": "Dawid-Skene",
+   "best_worst": "Dawid-Skene"
+  },
+  {
+   "kind": "needs labels",
+   "regime": "quality spread below 10",
+   "n": 27,
+   "mean": {
+    "Majority vote": 1.46,
+    "Mean z-score": 0.84,
+    "Dawid-Skene": 1.86,
+    "Detector + D&S": 1.03,
+    "Jaffe + D&S": 1.63,
+    "Order-free FUSE": 0.83
+   },
+   "worst": {
+    "Majority vote": 4.5,
+    "Mean z-score": 3.01,
+    "Dawid-Skene": 8.74,
+    "Detector + D&S": 4.94,
+    "Jaffe + D&S": 10.08,
+    "Order-free FUSE": 5.11
+   },
+   "best_mean": "Order-free FUSE",
+   "best_worst": "Mean z-score"
+  },
+  {
+   "kind": "needs labels",
+   "regime": "spread >= 10 and correlation < 0.2",
+   "n": 9,
+   "mean": {
+    "Majority vote": 6.84,
+    "Mean z-score": 7.91,
+    "Dawid-Skene": 0.2,
+    "Detector + D&S": 3.97,
+    "Jaffe + D&S": 0.98,
+    "Order-free FUSE": 0.7
+   },
+   "worst": {
+    "Majority vote": 14.25,
+    "Mean z-score": 16.39,
+    "Dawid-Skene": 1.42,
+    "Detector + D&S": 31.05,
+    "Jaffe + D&S": 7.21,
+    "Order-free FUSE": 1.54
+   },
+   "best_mean": "Dawid-Skene",
+   "best_worst": "Dawid-Skene"
+  },
+  {
+   "kind": "needs labels",
+   "regime": "spread < 10 and correlation >= 0.2",
+   "n": 17,
+   "mean": {
+    "Majority vote": 1.64,
+    "Mean z-score": 0.87,
+    "Dawid-Skene": 1.79,
+    "Detector + D&S": 1.12,
+    "Jaffe + D&S": 1.52,
+    "Order-free FUSE": 0.86
+   },
+   "worst": {
+    "Majority vote": 4.5,
+    "Mean z-score": 3.01,
+    "Dawid-Skene": 6.76,
+    "Detector + D&S": 4.94,
+    "Jaffe + D&S": 8.22,
+    "Order-free FUSE": 4.87
+   },
+   "best_mean": "Order-free FUSE",
+   "best_worst": "Mean z-score"
+  },
+  {
+   "kind": "needs labels",
+   "regime": "spread < 10 and correlation < 0.2",
+   "n": 10,
+   "mean": {
+    "Majority vote": 1.16,
+    "Mean z-score": 0.8,
+    "Dawid-Skene": 1.97,
+    "Detector + D&S": 0.87,
+    "Jaffe + D&S": 1.8,
+    "Order-free FUSE": 0.78
+   },
+   "worst": {
+    "Majority vote": 3.34,
+    "Mean z-score": 1.34,
+    "Dawid-Skene": 8.74,
+    "Detector + D&S": 3.45,
+    "Jaffe + D&S": 10.08,
+    "Order-free FUSE": 5.11
+   },
+   "best_mean": "Order-free FUSE",
+   "best_worst": "Mean z-score"
+  }
+ ]
+}
