@@ -1,5 +1,6 @@
 <!-- Draft for the Google Doc "FUSE on Human Annotators: Progress Update" (new format: newest update on top).
-     Not yet in the Google Doc; the orchestrator session copies it in. Do not regenerate the mirror from this file.
+     Copied into the Google Doc on 20 December 2026 (shortened), as the update "13 December 2026 (added on 20 December)"
+     and the Experiments section "DICES with order-free FUSE (13 December)". Do not regenerate the mirror from this file.
      Numbers: results/DICES_ORDER_FREE.md and results/dices_order_free.json (script: scripts/dices_order_free.py). -->
 
 ## 13 December 2026: FUSE must not depend on the order of the raters; DICES-350 rerun with the order-invariant FUSE

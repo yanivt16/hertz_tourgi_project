@@ -9,7 +9,10 @@
      13 Dec 2026: the Google Doc has since been reorganised into tabs (newest update on top, plus
      Detector, Experiments and Older updates). Its current state is in google_doc_2026-12-13.md next
      to this file. This mirror still holds the 24 November format, and the entries listed above as
-     "ahead of the Google Doc" are still not in the Google Doc. -->
+     "ahead of the Google Doc" are still not in the Google Doc.
+     20 Dec 2026: the 13 and 20 December updates were added to the Google Doc. Its current state, all
+     tabs, is in google_doc_2026-12-20.md. This file was not regenerated, so the entries above that are
+     only here are kept. -->
 
 # FUSE on Human Annotators: Progress Update
 
