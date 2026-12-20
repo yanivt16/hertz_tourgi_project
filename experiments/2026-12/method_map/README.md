@@ -115,3 +115,17 @@ In the run committed here, 171 published numbers were compared; none differs by 
 62.7, because ties count half here and the published script calls a tie safe). Numbers that were
 never published in this form (Jaffe + D&S everywhere, the detector on the classic crowds and VIPER,
 order-free FUSE on VIPER, the group panels and Best-of-N) have nothing to be compared with.
+
+## Stability analysis (`stability.py`)
+
+`stability.py` reads `output.json` and, on the 36 panels where all six methods ran, computes seven
+stability criteria (mean gap, worst gap, share of panels within 1 and 2 points, mean of the 4 worst
+gaps, and mean and worst with every dataset weighted equally), a leave-one-dataset-out check, a
+bootstrap over datasets, the same criteria on accuracy, and the mean and worst gap per method in
+regimes defined by panel descriptors. Output: `stability.txt` and `stability.json`. No new runs.
+
+On AUC, order-free FUSE is best on all seven criteria and stays first when any one dataset is left
+out (worst gap: 9 of 10). In the bootstrap it has the smallest mean gap in 79% of resamples, but the
+difference from Dawid–Skene (0.73 points) has a 95% interval of [−0.18, 2.03]. On accuracy the order
+reverses: Dawid–Skene is best on six of seven criteria, because order-free FUSE's 0.5 cut-off is badly
+placed on some panels (Törnberg LLMs only: AUC 93.1, accuracy 59.0).
