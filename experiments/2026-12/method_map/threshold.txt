@@ -1,0 +1,80 @@
+Threshold check on 36 panels from 10 datasets where all six methods ran (accuracy, %).
+
+Rule 0.5 (5 methods): gap to the best method under the same rule
+  method               mean  worst    <=2
+  D&S                  2.47   15.1    64%
+  Jaffe+D&S            2.79   19.4    61%
+  Det+D&S              2.98   26.7    61%
+  OF-FUSE              3.03   25.2    50%
+  MV                   4.58   17.2    39%
+
+Rule prev_ds (6 methods): gap to the best method under the same rule
+  method               mean  worst    <=2
+  OF-FUSE              0.62    5.4    92%
+  D&S                  1.35    8.8    72%
+  Jaffe+D&S            1.40    9.0    75%
+  Det+D&S              1.92   27.5    78%
+  Mean z               2.52   14.0    64%
+  MV                   2.56   14.1    58%
+
+Rule prev_mv (6 methods): gap to the best method under the same rule
+  method               mean  worst    <=2
+  OF-FUSE              0.78    6.0    86%
+  D&S                  1.40    9.4    75%
+  Det+D&S              1.69   28.6    81%
+  Jaffe+D&S            1.75   12.0    78%
+  MV                   2.26   14.3    61%
+  Mean z               2.35   14.3    69%
+
+Rule oracle (6 methods): gap to the best method under the same rule
+  method               mean  worst    <=2
+  OF-FUSE              0.62    6.0    89%
+  D&S                  1.44    9.6    78%
+  Det+D&S              1.52   23.1    81%
+  Jaffe+D&S            1.59   12.2    86%
+  Mean z               2.65   14.7    72%
+  MV                   3.26   14.6    53%
+
+Order-free FUSE with the D&S-prior cut vs Dawid-Skene at 0.5 (the way each would be used):
+  mean accuracy: FUSE at 0.5 78.21, FUSE with cut 79.51, D&S at 0.5 78.77
+  FUSE with cut minus D&S: +0.73 points, 95% bootstrap over datasets [+0.20, +1.54]
+  FUSE better on 27 panels, D&S better on 9
+  the cut changes FUSE's accuracy by +1.29 on average; it lowers it by more than 1 point on 7 panels
+
+Per panel (accuracy): FUSE 0.5 / FUSE prev_ds / FUSE oracle | D&S 0.5 / D&S prev_ds | true prevalence, D&S estimate
+  DICES-350, all 123 raters                             64.6  68.1  72.9 |  68.9  69.0 | 0.50 0.35
+  DICES-990 block 1, core raters                        68.8  75.9  77.0 |  75.8  75.9 | 0.50 0.50
+  DICES-990 block 2, core raters                        80.7  80.6  81.9 |  78.4  78.5 | 0.23 0.15
+  DICES-990 block 3, core raters                        78.2  77.7  78.8 |  75.8  76.2 | 0.44 0.44
+  DICES-990 block 4, core raters                        76.4  76.2  77.6 |  77.0  76.5 | 0.51 0.36
+  DICES-990 block 5, core raters                        79.9  73.9  81.1 |  74.8  73.9 | 0.28 0.25
+  Bluebird, all workers                                 86.1  88.9  90.7 |  88.9  88.9 | 0.44 0.43
+  VIPER FFDM 15 readers x 93 cases                      74.2  66.8  83.9 |  66.7  66.8 | 0.20 0.43
+  VIPER FFDM 8 readers x 201 cases                      76.1  75.5  82.6 |  76.1  75.5 | 0.23 0.35
+  VIPER SFM 15 readers x 93 cases                       84.9  67.7  87.1 |  69.9  69.9 | 0.22 0.39
+  VIPER SFM 7 readers x 203 cases                       78.8  81.1  87.7 |  80.3  80.1 | 0.23 0.27
+  Deepfakes, 12 demographic groups                      88.9  87.5  88.9 |  87.0  87.5 | 0.50 0.48
+  Fact-checking, 10 demographic groups                  81.0  83.1  84.7 |  81.5  81.0 | 0.43 0.49
+  DICES 10 humans + 8 LLMs (test half, 20 draws)        65.1  67.2  70.2 |  65.8  65.8 | 0.50 0.42
+  DICES 10 humans + 6 local LLMs (test half, 20 draws)  63.7  66.5  70.3 |  63.8  63.6 | 0.50 0.49
+  DICES 5 humans + 8 LLMs (test half, 20 draws)         63.1  66.4  68.7 |  63.6  63.5 | 0.50 0.46
+  DICES 10 humans only (test half, 20 draws)            64.4  66.9  71.1 |  66.0  66.3 | 0.50 0.33
+  RTE 10 humans + 4 tiny LLMs (20 shuffles)             88.2  87.7  89.2 |  80.9  80.9 | 0.50 0.55
+  RTE 5 humans + 4 tiny LLMs (20 shuffles)              80.0  77.3  80.7 |  74.8  74.9 | 0.50 0.62
+  RTE 3 humans + 4 tiny LLMs (20 shuffles)              75.7  74.2  76.6 |  73.1  73.1 | 0.50 0.63
+  RTE 10 humans only (20 shuffles)                      88.6  89.3  92.0 |  88.7  89.3 | 0.50 0.45
+  Törnberg 6 humans only                                85.4  86.2  88.8 |  85.6  85.8 | 0.50 0.57
+  Törnberg 6 humans + strong LLMs                       85.0  88.4  89.2 |  88.2  88.1 | 0.50 0.54
+  Törnberg 6 humans + all 16 LLMs                       85.8  88.9  89.9 |  88.4  88.4 | 0.50 0.52
+  Törnberg 6 humans + tiny LLMs                         85.6  86.1  89.5 |  85.2  85.7 | 0.50 0.57
+  Törnberg 4 dense humans + all LLMs                    87.0  88.9  89.7 |  89.0  88.9 | 0.50 0.51
+  Törnberg LLMs only, all 16                            59.0  83.7  85.0 |  83.6  83.7 | 0.50 0.40
+  Törnberg LLMs only, strong                            85.2  86.0  86.4 |  86.8  86.4 | 0.50 0.46
+  Törnberg 3 humans + all LLMs (20 draws)               81.5  86.5  87.5 |  86.8  86.8 | 0.50 0.52
+  Törnberg 3 humans + strong LLMs (20 draws)            85.0  87.0  88.3 |  86.2  86.2 | 0.50 0.55
+  Törnberg 3 humans + tiny LLMs (20 draws)              82.3  83.0  85.0 |  80.6  80.8 | 0.50 0.57
+  Törnberg 5 humans + all LLMs (20 draws)               85.2  88.2  89.4 |  88.0  88.0 | 0.50 0.52
+  Törnberg 5 humans + strong LLMs (20 draws)            85.4  87.8  89.2 |  87.3  87.3 | 0.50 0.54
+  Törnberg 5 humans + tiny LLMs (20 draws)              85.1  86.4  88.6 |  86.1  86.1 | 0.50 0.57
+  SummEval coherence, 6 LLM judges                      59.2  67.9  72.8 |  67.4  67.7 | 0.42 0.59
+  LLMJudge, 33 LLM judges                               71.6  69.0  77.2 |  68.9  68.9 | 0.27 0.49

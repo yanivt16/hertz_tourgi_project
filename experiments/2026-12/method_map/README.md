@@ -129,3 +129,19 @@ out (worst gap: 9 of 10). In the bootstrap it has the smallest mean gap in 79% o
 difference from Dawid–Skene (0.73 points) has a 95% interval of [−0.18, 2.03]. On accuracy the order
 reverses: Dawid–Skene is best on six of seven criteria, because order-free FUSE's 0.5 cut-off is badly
 placed on some panels (Törnberg LLMs only: AUC 93.1, accuracy 59.0).
+
+## Label-free threshold (`threshold.py`)
+
+Order-free FUSE ranks well but its 0.5 cut-off is badly placed on some panels (Törnberg LLMs only:
+91% of items score above 0.5). `threshold.py` reruns the panels and turns every method's scores into
+yes/no decisions with one label-free rule: Dawid–Skene's estimate of the share of "yes" items is taken,
+and that share of items with the highest scores is called "yes" (ties split in expectation). The same rule
+with majority vote's estimate, and the best possible cut against the gold labels (a ceiling only), are
+reported too. Output: `threshold.txt`, `threshold.json`.
+
+On the 36 panels where all six methods ran, with this cut order-free FUSE has the smallest accuracy gap
+(mean 0.62, worst 5.4, 92% of panels within 2 points), as on AUC. Against Dawid–Skene at 0.5, it is
+0.73 points more accurate on average, 95% bootstrap over datasets [0.20, 1.54], better on 27 of 36 panels.
+The rule fails where Dawid–Skene misestimates the share of "yes" items: on VIPER and LLMJudge the
+positives are a minority, the estimate is too high, and the cut lowers FUSE's accuracy (VIPER SFM, 15
+readers: 84.9 to 67.7). The rule was chosen after looking at one panel (Törnberg) but not tuned on any.
